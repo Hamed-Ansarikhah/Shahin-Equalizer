@@ -1,0 +1,58 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="85dp"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:tag="value"
+        android:textStyle="bold"
+        android:textColor="@color/yellow"
+        android:textSize="15sp" />
+    <VerticalSeekBar
+        android:id="@+id/seekbar"
+        style="@style/Widget.SeekBar.Normal.Blue"
+        android:layout_width="66dp"
+        android:layout_height="280dp"
+        android:layout_below="@id/tv_value"
+        android:thumbTint="@color/darkBlue"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/frame_seekbar"
+        android:layout_marginTop="@dimen/tw_dp_h10"
+        android:minHeight="@dimen/tw_dp_h15"
+        android:maxHeight="10dp"
+        />
+    <TextView
+
+
+        android:id="@+id/tv_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/seekbar"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:tag="value"
+        android:text="@string/bass"
+        android:textColor="@color/yellow"
+        android:textSize="@dimen/tw_dp_h25"/>
+
+
+
+    <TextView
+        android:id="@+id/tv_q"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tv_title"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="4dp"
+        android:clickable="true"
+        android:gravity="center"
+        android:visibility="gone"
+        android:onClick="onClick"
+        android:tag="value"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_h14" />
+
+</merge>

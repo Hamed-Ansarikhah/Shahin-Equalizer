@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:eq="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/btn_balance_zoneR"
+        android:layout_width="@dimen/tw_dp_w108"
+        android:layout_height="@dimen/tw_dp_h51"
+        android:layout_marginRight="@dimen/tw_dp_w50"
+        android:layout_marginTop="@dimen/tw_dp_h50"
+        android:background="@drawable/btn_def"
+        android:layout_alignParentRight="true"
+        android:clickable="true"
+        android:gravity="center"
+        android:singleLine="true"
+        android:text="@string/defaut"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/tw_dp_h20" />
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="@dimen/tw_dp_w200"
+        >
+
+        <com.hooshafzar.shahineq.widget.AK7604EqZoneView
+            android:id="@+id/center_car"
+            android:layout_width="@dimen/tw_dp_h400"
+            android:layout_height="@dimen/tw_dp_h400"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/zone_bg_left_ak7604"
+            android:scaleType="center"
+            android:layout_marginTop="@dimen/tw_dp_h130"
+            eq:FLDrawable="@drawable/laba_left_front"
+            eq:FRDrawable="@drawable/laba_right_front"
+            eq:RCenterDrawable="@drawable/laba_front"
+            eq:RLDrawable="@drawable/laba_left"
+            eq:RRDrawable="@drawable/laba_right"
+            eq:maxZone="100"
+            eq:speakerDrawable="@drawable/zone" />
+
+        <LinearLayout
+            android:layout_width="@dimen/tw_dp_w114"
+            android:layout_height="@dimen/tw_dp_h132"
+            android:layout_marginRight="@dimen/tw_dp_w30"
+            android:layout_marginTop="@dimen/tw_dp_h130"
+            android:layout_toLeftOf="@id/center_car"
+            android:background="@drawable/btn_bg_ak7604"
+            android:gravity="center"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/tv_volume1"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/tw_dp_w20"
+                android:layout_width="@dimen/tw_dp_w50"
+                android:layout_height="@dimen/tw_dp_h60"
+                android:layout_weight="1"
+                android:textColor="#FFF"
+                android:textSize="@dimen/tw_dp_w20" />
+
+            <ImageView
+                android:id="@+id/iv_volume1_zf"
+                style="@style/ak7604_zone"
+                android:layout_weight="1"
+                android:src="@drawable/lev_zone_volume_zf" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/tw_dp_w114"
+            android:layout_height="@dimen/tw_dp_h132"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/tw_dp_h100"
+            android:layout_marginRight="@dimen/tw_dp_w30"
+            android:layout_toLeftOf="@id/center_car"
+            android:background="@drawable/btn_bg_ak7604"
+            android:gravity="center"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/tv_volume3"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/tw_dp_w20"
+                android:layout_width="@dimen/tw_dp_w50"
+                android:layout_height="@dimen/tw_dp_h60"
+                android:layout_weight="1"
+                android:textColor="#FFF"
+                android:textSize="@dimen/tw_dp_w20" />
+
+            <ImageView
+                android:id="@+id/iv_volume3_zf"
+                style="@style/ak7604_zone"
+                android:layout_weight="1"
+                android:src="@drawable/lev_zone_volume_zf" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/tw_dp_w114"
+            android:layout_height="@dimen/tw_dp_h132"
+            android:layout_marginLeft="@dimen/tw_dp_w30"
+            android:layout_marginTop="@dimen/tw_dp_h130"
+            android:layout_toRightOf="@id/center_car"
+            android:background="@drawable/btn_bg_ak7604"
+            android:gravity="center"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/tv_volume2"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/tw_dp_w20"
+                android:layout_width="@dimen/tw_dp_w50"
+                android:layout_height="@dimen/tw_dp_h60"
+                android:layout_weight="1"
+                android:textColor="#FFF"
+                android:textSize="@dimen/tw_dp_w20" />
+
+            <ImageView
+                android:id="@+id/iv_volume2_zf"
+                style="@style/ak7604_zone"
+                android:layout_weight="1"
+                android:src="@drawable/lev_zone_volume_zf" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/tw_dp_w114"
+            android:layout_height="@dimen/tw_dp_h132"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/tw_dp_h100"
+            android:layout_marginLeft="@dimen/tw_dp_w30"
+            android:layout_toRightOf="@id/center_car"
+            android:background="@drawable/btn_bg_ak7604"
+            android:gravity="center"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/tv_volume4"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/tw_dp_w20"
+                android:layout_width="@dimen/tw_dp_w50"
+                android:layout_height="@dimen/tw_dp_h60"
+                android:layout_weight="1"
+                android:textColor="#FFF"
+                android:textSize="@dimen/tw_dp_w20" />
+
+            <ImageView
+                android:id="@+id/iv_volume4_zf"
+                style="@style/ak7604_zone"
+                android:layout_weight="1"
+                android:src="@drawable/lev_zone_volume_zf" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/tw_dp_w335"
+            android:layout_height="@dimen/tw_dp_h77"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/tw_dp_h20"
+            android:background="@drawable/laba_vol_bg_2"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" >
+
+            <ImageView
+                android:id="@+id/iv_volume5_up"
+                style="@style/ak7604_zone"
+                android:layout_marginLeft="3dp"
+                android:src="@drawable/btn_volume_up"
+                />
+
+            <TextView
+                android:id="@+id/tv_volume5"
+                android:layout_width="@dimen/tw_dp_w35"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textColor="#FFF"
+                style="@style/ak7604_zone"
+                android:textSize="@dimen/tw_dp_w20" />
+
+            <ImageView
+                android:id="@+id/iv_volume5_down"
+                style="@style/ak7604_zone"
+                android:src="@drawable/btn_volume_down" />
+
+            <ImageView
+                android:id="@+id/iv_volume5_zf"
+                style="@style/ak7604_zone"
+                android:layout_marginLeft="@dimen/tw_dp_w20"
+                android:layout_weight="1"
+                android:layout_marginRight="@dimen/tw_dp_w20"
+                android:src="@drawable/lev_zone_volume_zf" />
+
+        </LinearLayout>
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/zone_sub_gain"
+        android:layout_width="@dimen/tw_dp_w180"
+        android:layout_height="@dimen/tw_dp_h531"
+        android:layout_marginLeft="@dimen/tw_dp_w103"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_diyinpao_ak7604"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/subw_gain"
+            android:textColor="#FFF"
+            android:layout_marginTop="@dimen/tw_dp_h10"
+            android:textSize="@dimen/tw_dp_h20"
+            />
+
+        <VerticalSeekBar
+            android:id="@+id/seekbar_pl"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h268"
+            android:layout_marginTop="@dimen/tw_dp_h26"
+            android:layout_gravity="center_horizontal"
+            android:max="120"
+            android:maxHeight="@dimen/tw_dp_h6"
+            android:progressDrawable="@drawable/ak7602_qvalue_progress"
+            android:thumb="@drawable/seek"
+            android:thumbOffset="@dimen/tw_dp_w2" />
+
+        <com.hooshafzar.shahineq.widget.PickerView2
+            android:id="@+id/pv_sub_gain"
+            android:layout_width="@dimen/tw_dp_w137"
+            android:layout_height="@dimen/tw_dp_h130"
+            android:layout_marginTop="@dimen/tw_dp_h60" />
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_rightsb"
+        android:layout_width="@dimen/tw_dp_w100"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w941"
+        android:orientation="vertical">
+
+        <VerticalSeekBar
+            android:id="@+id/seekbar_zy"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h300"
+            android:layout_centerInParent="true"
+            android:paddingLeft="6dp"
+            android:paddingRight="4dp"
+            android:background="@null"
+            android:max="14"
+            android:maxHeight="@dimen/tw_dp_w8"
+            android:progressDrawable="@drawable/ak7602_qvalue_progress"
+            android:thumb="@drawable/seek"
+            android:thumbOffset="0dp" />
+
+        <TextView
+            android:layout_below="@+id/seekbar_zy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h12"
+            android:gravity="center"
+            android:text="@string/gain"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w18" />
+
+        <TextView
+            android:id="@+id/tv_zone_zy"
+            android:layout_above="@+id/seekbar_zy"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h28"
+            android:layout_marginBottom="@dimen/tw_dp_h12"
+            android:background="@drawable/q_bg"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="@string/zone_zy"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w18" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/tw_dp_w120"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:visibility="gone"
+        android:layout_marginLeft="@dimen/tw_dp_w1063"
+        android:orientation="vertical">
+
+        <com.hooshafzar.shahineq.widget.DoubleThumbVerticalSeekBar
+            android:layout_width="@dimen/tw_dp_w120"
+            android:layout_height="@dimen/tw_dp_h300"
+            android:layout_centerInParent="true"
+            eq:ThumbNumber="1"
+            eq:Max="11"
+            eq:bottomMagin="4"
+            eq:isShowText="1"
+            eq:topMagin="6" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h10"
+            android:gravity="left"
+            android:paddingLeft="@dimen/tw_dp_w8"
+            android:text="@string/zone_freq"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w18" />
+
+    </RelativeLayout>
+
+</RelativeLayout>

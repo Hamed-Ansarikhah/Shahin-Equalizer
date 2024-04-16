@@ -1,0 +1,63 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto" >
+
+    <LinearLayout
+        android:layout_width="@dimen/tw_dp_w50"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        >
+
+    <TextView
+        android:id="@+id/tv_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:tag="value"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_h15"
+        android:visibility="gone" />
+
+    <VerticalSeekBar
+        android:id="@+id/seekbar"
+        android:layout_width="@dimen/tw_dp_w45"
+        android:layout_height="@dimen/tw_dp_h343"
+        android:max="24"
+        android:progressDrawable="@drawable/rr_progress"
+        android:thumb="@drawable/seek"
+        android:thumbOffset="@dimen/tw_dp_w20"
+        android:paddingLeft="@dimen/tw_dp_w23"
+        android:paddingRight="@dimen/tw_dp_w23"
+        android:paddingTop="@dimen/tw_dp_w16"
+        android:paddingBottom="@dimen/tw_dp_w16"
+        />
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h34"
+        android:background="@drawable/bg_di"
+        android:gravity="center"
+        android:tag="value"
+        android:visibility="visible"
+        android:text="@string/bass"
+        android:layout_marginTop="@dimen/tw_dp_h8"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_h18" />
+    <TextView
+        android:id="@+id/tv_q"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h34"
+        android:background="@drawable/bg_di"
+        android:layout_marginTop="@dimen/tw_dp_h18"
+        android:onClick="onClick"
+        android:clickable="true"
+        android:gravity="center"
+        android:tag="value"
+        android:visibility="visible"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_h18" />
+
+    </LinearLayout>
+
+</merge>

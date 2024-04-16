@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="ResAuto"
+    android:orientation="vertical" >
+
+    <FrameLayout
+        android:id="@+id/main_frame_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginLeft="0dp"
+        android:layout_marginRight="@dimen/tw_dp_w10"
+        android:layout_marginTop="0dp"
+        android:layout_weight="1" />
+
+    <RadioGroup
+        android:id="@+id/rg_setting_item"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h96"
+        android:background="@drawable/b_bg"
+        android:orientation="horizontal" >
+
+        <RadioButton
+            android:id="@+id/rb_eq"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/tl_l_bg"
+            android:button="@null"
+            android:gravity="center"
+            android:text="@string/eq"
+            android:drawableBottom="@drawable/btn_eq_bg"
+            android:textColor="@drawable/color_text_yellow"
+            android:textSize="@dimen/tw_dp_h25" />
+
+        <RadioButton
+            android:id="@+id/rb_surround_sound"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/tl_l_bg"
+            android:button="@null"
+            android:gravity="center"
+            android:text="@string/surround_sound"
+            android:drawableBottom="@drawable/btn_surround_bg"
+            android:textColor="@drawable/color_text_yellow"
+            android:textSize="@dimen/tw_dp_h25"/>
+
+        <RadioButton
+            android:id="@+id/rb_bass_boost"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/tl_l_bg"
+	        android:singleLine="true"
+            android:button="@null"
+            android:drawableBottom="@drawable/btn_bass_up_bg"
+            android:gravity="center"
+            android:text="@string/bass_boost"
+            android:textColor="@drawable/color_text_yellow"
+            android:textSize="@dimen/tw_dp_h25" />
+
+        <RadioButton
+            android:id="@+id/rb_zone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/tl_l_bg"
+            android:button="@null"
+            android:drawableBottom="@drawable/btn_zone_bg"
+            android:gravity="center"
+            android:text="@string/zone"
+            android:textColor="@drawable/color_text_yellow"
+            android:textSize="@dimen/tw_dp_h25" />
+
+        <RadioButton
+            android:id="@+id/rb_bass_filter"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/tl_l_bg"
+            android:button="@null"
+            android:drawableBottom="@drawable/btn_bass_down_bg"
+            android:gravity="center"
+            android:text="@string/bass_filter"
+            android:textColor="@drawable/color_text_yellow"
+            android:textSize="@dimen/tw_dp_h25" />
+    </RadioGroup>
+
+</LinearLayout>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/center_car"
+        android:layout_width="@dimen/tw_dp_w277"
+        android:layout_height="@dimen/tw_dp_h442"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="@dimen/tw_dp_w120"
+        android:scaleType="centerInside"
+        android:src="@drawable/bg_che" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="@dimen/tw_dp_w40"
+        android:layout_toRightOf="@id/center_car"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h40"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/front_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h15"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/front_horn"
+                android:layout_width="@dimen/tw_dp_w110"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/tw_dp_w20"
+                android:gravity="center"
+                android:text="@string/bass_filter_front"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h25" />
+
+            <LinearLayout
+                android:id="@+id/front_layout"
+                android:layout_width="@dimen/tw_dp_w568"
+                android:layout_height="@dimen/tw_dp_h119"
+                android:background="@drawable/bg_di_bass"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/front_mute"
+                    android:layout_width="@dimen/tw_dp_w37"
+                    android:layout_height="@dimen/tw_dp_h29"
+                    android:layout_marginTop="@dimen/tw_dp_h29"
+                    android:src="@drawable/diyinguolv_mute" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/tw_dp_w417"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/tw_dp_w10"
+                    android:layout_marginRight="@dimen/tw_dp_w10"
+                    android:background="@drawable/seek_bar_bass_filter_0"
+                    >
+
+                    <SeekBar
+                        android:id="@+id/seekbar_front"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/tw_dp_h80"
+                        android:max="11"
+                        android:progressDrawable="@drawable/base_progress"
+                        android:thumb="@drawable/seek"
+                        android:paddingLeft="@dimen/tw_dp_w3"
+                        android:paddingRight="@dimen/tw_dp_w3"
+                        android:paddingTop="@dimen/tw_dp_h36"
+                        android:paddingBottom="@dimen/tw_dp_h32"
+                        android:thumbOffset="@dimen/tw_dp_w2" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tw_dp_h29"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/front_voice"
+                        android:layout_width="@dimen/tw_dp_w32"
+                        android:layout_height="@dimen/tw_dp_h29"
+                        android:gravity="center"
+                        android:src="@drawable/diyinguolv_voice" />
+
+                    <TextView
+                        android:id="@+id/front_hz"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/tw_dp_h5"
+                        android:text="@string/freq"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/tw_dp_h15" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h80"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/rear_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/tw_dp_h10"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h15"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/rear_horn"
+                android:layout_width="@dimen/tw_dp_w110"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginRight="@dimen/tw_dp_w20"
+                android:text="@string/bass_filter_rear"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h25" />
+
+            <LinearLayout
+                android:id="@+id/rear_layout"
+                android:layout_width="@dimen/tw_dp_w568"
+                android:layout_height="@dimen/tw_dp_h119"
+                android:background="@drawable/bg_di_bass"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/rear_mute"
+                    android:layout_width="@dimen/tw_dp_w37"
+                    android:layout_height="@dimen/tw_dp_h29"
+                    android:layout_marginTop="@dimen/tw_dp_h29"
+                    android:gravity="center"
+                    android:src="@drawable/diyinguolv_mute" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/tw_dp_w417"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/tw_dp_w10"
+                    android:layout_marginRight="@dimen/tw_dp_w10"
+                    android:background="@drawable/seek_bar_bass_filter_0">
+
+                    <SeekBar
+                        android:id="@+id/seekbar_rear"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/tw_dp_h80"
+                        android:max="11"
+                        android:progressDrawable="@drawable/base_progress"
+                        android:thumb="@drawable/seek"
+                        android:paddingLeft="@dimen/tw_dp_w3"
+                        android:paddingRight="@dimen/tw_dp_w3"
+                        android:paddingTop="@dimen/tw_dp_h36"
+                        android:paddingBottom="@dimen/tw_dp_h32"
+                        android:thumbOffset="@dimen/tw_dp_w2" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tw_dp_h29"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/rear_voice"
+                        android:layout_width="@dimen/tw_dp_w32"
+                        android:layout_height="@dimen/tw_dp_h29"
+                        android:gravity="center"
+                        android:src="@drawable/diyinguolv_voice" />
+
+                    <TextView
+                        android:id="@+id/rear_hz"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/tw_dp_h10"
+                        android:text="@string/freq"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/tw_dp_h15" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/bass_defaut"
+        android:layout_width="@dimen/tw_dp_w150"
+        android:layout_height="@dimen/tw_dp_h65"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="@dimen/tw_dp_h20"
+        android:layout_marginRight="@dimen/tw_dp_w20"
+        android:background="@drawable/b_hb_bg"
+        android:drawablePadding="@dimen/tw_dp_w5"
+        android:paddingLeft="@dimen/tw_dp_w10"
+        android:paddingRight="@dimen/tw_dp_w10"
+        android:text="@string/defaut"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/tw_dp_h25" />
+</RelativeLayout>

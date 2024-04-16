@@ -1,0 +1,21 @@
+<LinearLayout
+    xmlns:eq="http://schemas.android.com/apk/res/com.hooshafzar.shahineq"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="ResAuto">
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:id="@+id/eq_scaleView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/tw_dp_w15"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq4"
+        eq:index="0" >
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+</LinearLayout>

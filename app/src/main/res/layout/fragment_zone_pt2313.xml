@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="horizontal" >
+
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1" >
+
+        <com.hooshafzar.shahineq.widget.ZoneView
+            android:id="@+id/zone"
+            android:layout_width="@dimen/tw_dp_w350"
+            android:layout_height="@dimen/tw_dp_w350"
+            android:layout_centerInParent="true"
+            android:background="@drawable/zone_bg_pt2313"
+            eq:maxZone="18"
+            eq:speakerDrawable="@drawable/zone_pt2313" />
+
+        <Button
+            android:id="@+id/zone_l"
+            android:layout_width="@dimen/tw_dp_w120"
+            android:layout_height="@dimen/tw_dp_h60"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@id/zone"
+            android:background="@drawable/zone_left_bg_pt2313" />
+
+        <Button
+            android:id="@+id/zone_r"
+            android:layout_width="@dimen/tw_dp_w120"
+            android:layout_height="@dimen/tw_dp_h60"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@id/zone"
+            android:background="@drawable/zone_right_bg_pt2313" />
+
+        <Button
+            android:id="@+id/zone_u"
+            android:layout_width="@dimen/tw_dp_w120"
+            android:layout_height="@dimen/tw_dp_h60"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/zone_up_bg_pt2313"
+            android:visibility="invisible"/>
+
+        <Button
+            android:id="@+id/zone_d"
+            android:layout_width="@dimen/tw_dp_w120"
+            android:layout_height="@dimen/tw_dp_h60"
+            android:layout_below="@id/zone"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/zone_down_bg_pt2313"
+            android:visibility="invisible"/>
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginRight="@dimen/tw_dp_w100"
+        android:gravity="center"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/loud"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h25" />
+
+            <Button
+                android:id="@+id/btn_lound"
+                android:layout_width="@dimen/tw_dp_w144"
+                android:layout_height="@dimen/tw_dp_h60"
+                android:layout_marginBottom="@dimen/tw_dp_h150"
+                android:background="@drawable/btn_lound_pt2313_bg"
+                />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/balance"
+            android:layout_width="@dimen/tw_dp_w144"
+            android:layout_height="@dimen/tw_dp_h60"
+            android:background="@drawable/btn_balance_pt2313_bg"
+            android:text="@string/defaut"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/tw_dp_h25" />
+    </LinearLayout>
+
+</LinearLayout>

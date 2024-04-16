@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<level-list xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:maxLevel ="0" android:drawable="@drawable/laba_0_ak7604bass" />
+    <item android:maxLevel ="1" android:drawable="@drawable/laba_1_ak7604bass" />
+    <item android:maxLevel ="2" android:drawable="@drawable/laba_2_ak7604bass" />
+    <item android:maxLevel ="3" android:drawable="@drawable/laba_3_ak7604bass" />
+    <item android:maxLevel ="4" android:drawable="@drawable/laba_4_ak7604bass" />
+    <item android:maxLevel ="5" android:drawable="@drawable/laba_5_ak7604bass" />
+    <item android:maxLevel ="6" android:drawable="@drawable/laba_6_ak7604bass" />
+    <item android:maxLevel ="7" android:drawable="@drawable/laba_7_ak7604bass" />
+    <item android:maxLevel ="8" android:drawable="@drawable/laba_8_ak7604bass" />
+    <item android:maxLevel ="9" android:drawable="@drawable/laba_9_ak7604bass" />
+    <item android:maxLevel ="10" android:drawable="@drawable/laba_10_ak7604bass" />
+    <item android:maxLevel ="11" android:drawable="@drawable/laba_11_ak7604bass" />
+    <item android:maxLevel ="12" android:drawable="@drawable/laba_12_ak7604bass" />
+</level-list>

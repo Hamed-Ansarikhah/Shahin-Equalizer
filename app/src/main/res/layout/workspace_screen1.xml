@@ -1,0 +1,204 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/eq_16_group"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:clickable="true"
+    android:paddingLeft="@dimen/tw_dp_w30"
+    android:paddingRight="0dp">
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:id="@+id/eq_1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq1"
+        eq:index="0">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq1"
+        eq:index="1">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq1"
+        eq:index="2">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq2"
+        eq:index="0">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq2"
+        eq:index="1">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq2"
+        eq:index="2">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq3"
+        eq:index="0">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq3"
+        eq:index="1">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq3"
+        eq:index="2">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq4"
+        eq:index="0">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq4"
+        eq:index="1">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq4"
+        eq:index="2">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq5"
+        eq:index="0">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq5"
+        eq:index="1">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq5"
+        eq:index="2">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+    <com.hooshafzar.shahineq.widget.EqScaleView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        eq:frequencyType="eq6"
+        eq:index="0">
+
+        <include layout="@layout/view_eq_scale_rohm" />
+    </com.hooshafzar.shahineq.widget.EqScaleView>
+
+</LinearLayout>

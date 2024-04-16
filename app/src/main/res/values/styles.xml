@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--自定义seekBar 蓝色-->
+    <style name="Widget.SeekBar.Normal.Blue" parent="@android:style/Widget.SeekBar">
+        <item name="android:indeterminateOnly">false</item>
+        <item name="android:progressDrawable">@drawable/seek_bar_style</item>
+    </style>
+
+    <style name="ak7604_zone">
+        <item name="android:layout_width">@dimen/tw_dp_w75</item>
+        <item name="android:layout_height">@dimen/tw_dp_h54</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:layout_margin">@dimen/tw_dp_w5</item>
+    </style>
+
+
+    <!-- Application theme. -->
+    <style name="AppTheme_DSP" parent="@android:style/Theme.Black.NoTitleBar">
+        <!-- All customizations that are NOT specific to a particular API-level can go here. -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/dsp_window_bg</item>
+        <!--后视镜-->
+        <!--<item name="android:windowBackground">@mipmap/icon_windowbacaground_rear</item>-->
+    </style>
+
+    <style name="AppTheme_EQ" parent="@android:style/Theme.Black.NoTitleBar">
+        <!-- All customizations that are NOT specific to a particular API-level can go here. -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/eq_window_bg</item>
+        <!--后视镜-->
+        <!--<item name="android:windowBackground">@mipmap/icon_windowbacaground_rear</item>-->
+    </style>
+
+
+</resources>

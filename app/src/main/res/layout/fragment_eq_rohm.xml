@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal" >
+
+
+    <include
+        android:id="@+id/eq_mode_layout"
+        layout="@layout/eq_mode_layout_rohm" />
+
+    <!--  在代码里加载  -->
+<!--    <include layout="@layout/eq_rohm_16" />-->
+
+</LinearLayout>

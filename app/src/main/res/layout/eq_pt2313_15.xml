@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:eq="http://schemas.android.com/apk/res/com.hooshafzar.shahineq"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="ResAuto">
+
+    <LinearLayout
+        android:id="@+id/eq_value_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="@dimen/tw_dp_w10"
+        android:orientation="vertical" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/eq_value1"
+            android:textColor="#fff"
+            android:textSize="@dimen/tw_dp_h25" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/tw_dp_h140"
+            android:layout_marginTop="@dimen/tw_dp_h140"
+            android:text="@string/eq_value0"
+            android:textColor="#fff"
+            android:textSize="@dimen/tw_dp_h25" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/eq_value2"
+            android:textColor="#fff"
+            android:textSize="@dimen/tw_dp_h25" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/eq_16_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="0dp"
+        android:layout_toRightOf="@id/eq_value_layout" >
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:id="@+id/eq_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq1"
+            eq:index="0"
+            eq:eqType="1"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq2"
+            eq:index="1"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq3"
+            eq:index="2"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq4"
+            eq:index="0"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq5"
+            eq:index="1"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq6"
+            eq:index="2"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq7"
+            eq:index="0"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq8"
+            eq:index="1"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq9"
+            eq:index="2"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq10"
+            eq:index="0"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq11"
+            eq:index="1"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            eq:frequencyType="eq12"
+            eq:index="2"
+            eq:max="3"
+            eq:maxProgress="6"
+            eq:min="-3">
+
+            <include layout="@layout/view_eq_scale_pt2313" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+    </LinearLayout>
+
+</RelativeLayout>

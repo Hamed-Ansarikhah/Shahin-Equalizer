@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ak"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="ResAuto"
+    android:orientation="vertical">
+
+    <!--主布局-->
+    <FrameLayout
+        android:id="@+id/main_frame_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginLeft="0dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginRight="10dp"
+        android:layout_weight="1" />
+
+    <!--下面的4个切换按钮-->
+    <RadioGroup
+        android:id="@+id/rg_setting_item"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h90"
+        android:background="@drawable/b_bg_ak7604"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rb_eq"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/btn_eq_rb"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/eq"
+            android:textColor="@drawable/color_text_7602"
+            android:textSize="@dimen/tw_dp_h24" />
+
+        <RadioButton
+            android:id="@+id/rb_surround_sound"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:button="@null"
+            android:gravity="center"
+            android:text="@string/surround_sound"
+            android:drawableTop="@drawable/btn_surround_ak7604"
+            android:textColor="@drawable/color_text_7602"
+            android:textSize="@dimen/tw_dp_h24"/>
+
+        <RadioButton
+            android:id="@+id/rb_zone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/btn_shengyangshezhi_rb"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/zone"
+            android:textColor="@drawable/color_text_7602"
+            android:textSize="@dimen/tw_dp_h24" />
+
+        <RadioButton
+            android:id="@+id/rb_bass_boost"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/btn_diyinjiaiqnag_rb"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="@string/soundsettings"
+            android:textColor="@drawable/color_text_7602"
+            android:textSize="@dimen/tw_dp_h24" />
+
+        <RadioButton
+            android:id="@+id/rb_bass_filter"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/btn_diyinguolu_rb"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/bass_filter"
+            android:textColor="@drawable/color_text_7602"
+            android:textSize="@dimen/tw_dp_h24" />
+    </RadioGroup>
+
+</LinearLayout>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/tw_dp_w234"
+    android:layout_height="@dimen/tw_dp_h438"
+    android:scrollbars="none" >
+
+    <RadioGroup
+        android:id="@+id/mode_group"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical" >
+
+        <RadioButton
+            android:id="@+id/mode0"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h73"
+            android:background="@drawable/btn_space_mode_item_bg"
+            android:button="@null"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:text="@string/space_mode_nomal"
+            android:textSize="@dimen/tw_dp_h20" />
+
+        <RadioButton
+            android:id="@+id/mode1"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h73"
+            android:background="@drawable/btn_space_mode_item_bg"
+            android:button="@null"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/space_mode_recital"
+            android:textSize="@dimen/tw_dp_h20" />
+
+        <RadioButton
+            android:id="@+id/mode2"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h73"
+            android:background="@drawable/btn_space_mode_item_bg"
+            android:button="@null"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/space_mode_concert"
+            android:textSize="@dimen/tw_dp_h20" />
+
+        <RadioButton
+            android:id="@+id/mode3"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h73"
+            android:background="@drawable/btn_space_mode_item_bg"
+            android:button="@null"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/space_mode_background"
+            android:textSize="@dimen/tw_dp_h20" />
+
+        <RadioButton
+            android:id="@+id/mode4"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h73"
+            android:background="@drawable/btn_space_mode_item_bg"
+            android:button="@null"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/space_mode_theater"
+            android:textSize="@dimen/tw_dp_h20" />
+
+        <RadioButton
+            android:id="@+id/mode5"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h73"
+            android:layout_weight="1"
+            android:background="@drawable/btn_space_mode_item_bg"
+            android:button="@null"
+            android:gravity="center"
+            android:text="@string/space_mode_drama"
+            android:textSize="@dimen/tw_dp_h20" />
+    </RadioGroup>
+
+</ScrollView>

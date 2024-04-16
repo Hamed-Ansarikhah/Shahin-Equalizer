@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <!--中间的车-->
+    <ImageView
+        android:id="@+id/center_car"
+        android:layout_width="@dimen/tw_dp_w300"
+        android:layout_height="@dimen/tw_dp_h442"
+        android:layout_alignParentLeft="true"
+        android:layout_gravity="center"
+        android:layout_marginLeft="@dimen/tw_dp_w399"
+        android:layout_marginTop="@dimen/tw_dp_h56"
+        android:scaleType="centerCrop"
+        android:src="@drawable/car_nor" />
+
+    <!--左边-->
+    <LinearLayout
+        android:id="@+id/zuo_layout"
+        android:layout_width="@dimen/tw_dp_w157"
+        android:layout_height="@dimen/tw_dp_h496"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w180"
+        android:layout_marginTop="@dimen/tw_dp_h20"
+        android:background="@drawable/bg_zuo_ak"
+        android:orientation="vertical">
+
+        <VerticalSeekBar
+            android:id="@+id/seekbar_left"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h288"
+            android:layout_marginLeft="@dimen/tw_dp_w49"
+            android:layout_marginTop="@dimen/tw_dp_h41"
+            android:max="120"
+            android:maxHeight="6dp"
+            android:progressDrawable="@drawable/ak7602_qvalue_progress"
+            android:thumb="@drawable/seek"
+            android:thumbOffset="@dimen/tw_dp_w2" />
+
+        <com.hooshafzar.shahineq.widget.PickerView2
+            android:id="@+id/bass_freq_front"
+            android:layout_width="@dimen/tw_dp_w137"
+            android:layout_height="@dimen/tw_dp_h110"
+            android:layout_marginTop="@dimen/tw_dp_h50" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="@dimen/tw_dp_w137"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tw_dp_h2"
+        android:gravity="center"
+        android:layout_marginLeft="@dimen/tw_dp_w180"
+        android:layout_below="@id/zuo_layout"
+        android:text="@string/bass_boost"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w18"
+        />
+
+
+    <!--高频扩展 加减切换模式-->
+    <include layout="@layout/ak7602_bassboost_gaopinkuozhan" />
+
+    <!--压缩效果器 加减切换模式-->
+    <include layout="@layout/ak7602_bassboost_yasuoxiaoguo" />
+
+    <!--环绕音 加减切换模式-->
+    <include layout="@layout/ak7602_bassboost_huanraoyin" />
+
+    <!--响度 加减切换模式-->
+    <include layout="@layout/ak7602_bassboost_xiangdu" />
+
+    <TextView
+        android:layout_width="@dimen/tw_dp_w130"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/tw_dp_w760"
+        android:layout_marginTop="@dimen/tw_dp_h121"
+        android:layout_toLeftOf="@+id/iv_minus1"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/gaopin"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w25" />
+
+    <TextView
+        android:layout_width="@dimen/tw_dp_w130"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/tw_dp_w760"
+        android:layout_marginTop="@dimen/tw_dp_h222"
+        android:layout_toLeftOf="@+id/iv_minus2"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/yasuo"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w25" />
+
+    <TextView
+        android:layout_width="@dimen/tw_dp_w130"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/tw_dp_w760"
+        android:layout_marginTop="@dimen/tw_dp_h320"
+        android:layout_toLeftOf="@+id/iv_minus3"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/huanrao"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w25" />
+
+    <TextView
+        android:layout_width="@dimen/tw_dp_w130"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/tw_dp_w760"
+        android:layout_marginTop="@dimen/tw_dp_h419"
+        android:layout_toLeftOf="@+id/iv_minus4"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/xiangdu"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w25" />
+
+    <ImageView
+        android:id="@+id/btn_balance_bass"
+        android:layout_width="@dimen/tw_dp_w54"
+        android:layout_height="@dimen/tw_dp_h54"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="@dimen/tw_dp_h26"
+        android:layout_marginRight="@dimen/tw_dp_w40"
+        android:src="@drawable/btn_balance_7602" />
+
+</RelativeLayout>

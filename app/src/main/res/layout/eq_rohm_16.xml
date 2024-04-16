@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:eq="http://schemas.android.com/apk/res/com.hooshafzar.shahineq"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_height="match_parent"
+
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="ResAuto"
+
+    >
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <com.hooshafzar.shahineq.widget.LineGraphicView
+        android:id="@+id/eq_line"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h90"
+        android:layout_marginLeft="@dimen/tw_dp_w55"
+        android:layout_marginRight="@dimen/tw_dp_w15"
+        android:background="@drawable/eq_curve_bg" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_marginLeft="@dimen/tw_dp_w15"
+        android:layout_height="@dimen/tw_dp_h430">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/eq_lines"
+            android:layout_marginBottom="@dimen/tw_dp_h5"
+            android:layout_marginTop="@dimen/tw_dp_h8"
+            />
+
+        <com.hooshafzar.shahineq.widget.Workspace
+            android:id="@+id/workspace"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadeScrollbars="true"
+            android:scrollbars="horizontal"
+            eq:defaultScreen="0" >
+            <include
+                layout="@layout/workspace_screen1" />
+
+            <include
+                layout="@layout/workspace_screen2" />
+
+            <include
+                layout="@layout/workspace_screen3" />
+
+        </com.hooshafzar.shahineq.widget.Workspace>
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:gravity="center"
+        android:orientation="horizontal"
+        >
+
+        <ImageView android:layout_width="@dimen/tw_dp_w36"
+            android:layout_height="match_parent"
+            android:id="@+id/page0"
+            android:scaleType="centerInside"
+            android:src="@drawable/level_page"/>
+
+        <ImageView android:layout_width="@dimen/tw_dp_w36"
+            android:layout_height="match_parent"
+            android:id="@+id/page1"
+            android:layout_marginLeft="@dimen/tw_dp_w10"
+            android:layout_marginRight="@dimen/tw_dp_w10"
+            android:scaleType="centerInside"
+            android:src="@drawable/level_page"/>
+
+        <ImageView android:layout_width="@dimen/tw_dp_w36"
+            android:layout_height="match_parent"
+            android:id="@+id/page2"
+            android:scaleType="centerInside"
+            android:src="@drawable/level_page"/>
+
+    </LinearLayout>
+
+</LinearLayout>

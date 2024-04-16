@@ -1,0 +1,60 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto" >
+
+    <TextView
+        android:id="@+id/tv_value"
+        android:layout_width="@dimen/tw_dp_w50"
+        android:layout_height="@dimen/tw_dp_h34"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:background="@drawable/bg_di"
+        android:tag="value"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_h15" />
+
+    <VerticalSeekBar
+        android:id="@+id/seekbar"
+        android:layout_width="@dimen/tw_dp_w45"
+        android:layout_height="@dimen/tw_dp_h343"
+        android:layout_below="@id/tv_value"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/tw_dp_h10"
+        android:max="24"
+        android:progressDrawable="@drawable/rr_progress"
+        android:thumb="@drawable/seek"
+        android:paddingLeft="@dimen/tw_dp_w3"
+        android:paddingRight="@dimen/tw_dp_w3"
+        android:paddingTop="@dimen/tw_dp_w16"
+        android:paddingBottom="@dimen/tw_dp_w16"
+        android:thumbOffset="@dimen/tw_dp_w7" />
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="@dimen/tw_dp_w80"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/seekbar"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/tw_dp_h5"
+        android:gravity="center"
+        android:tag="value"
+        android:text="@string/bass"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_h15"
+        android:visibility="visible" />
+
+    <TextView
+        android:id="@+id/tv_q"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tv_title"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:clickable="true"
+        android:gravity="center"
+        android:onClick="onClick"
+        android:tag="value"
+        android:textColor="#ffffff"
+        android:textSize="25dip"
+        android:visibility="gone" />
+
+</merge>

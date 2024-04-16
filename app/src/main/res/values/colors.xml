@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="buffer">#919191</color>
+    <color name="eq_mode_normal_0">#1F1F1F</color>
+    <color name="eq_mode_normal_1">#282828</color>
+    <color name="selecte_color">#01AAE9</color>
+    <color name="noselecte_color">#FFFFFF</color>
+    <color name="darkBlue">#026D80</color>
+    <color name="lightBlue">#0073B3</color>
+    <color name="yellow">#DD8504</color>
+</resources>

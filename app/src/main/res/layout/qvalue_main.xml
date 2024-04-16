@@ -1,0 +1,37 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <LinearLayout
+        android:id="@+id/qvalue_layout"
+        android:layout_width="@dimen/tw_dp_w104"
+        android:layout_height="@dimen/tw_dp_h372"
+        android:gravity="center"
+        android:background="@drawable/q_popup_bg"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/q_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w20"/>
+
+        <com.hooshafzar.shahineq.widget.VerticalSeekBar
+            android:id="@+id/q_seekbar"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h300"
+            android:layout_marginTop="4dp"
+            android:layout_centerInParent="true"
+            android:background="@null"
+            android:max="73"
+            android:maxHeight="6dp"
+            android:progressDrawable="@drawable/ak7602_qvalue_progress"
+            android:thumb="@drawable/seek"
+            android:thumbOffset="0dp" />
+    </LinearLayout>
+
+</LinearLayout>
+

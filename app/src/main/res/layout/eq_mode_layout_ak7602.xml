@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tw_dp_h81"
+    android:background="@drawable/tab_bg"
+    android:orientation="horizontal">
+
+    <!--顶部的3个点击按钮-默认值-->
+    <TextView
+        android:id="@+id/tv_default"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/defaut"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w24" />
+
+
+    <!--顶部的3个点击按钮-场景模式-->
+    <TextView
+        android:id="@+id/tv_mode"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/scene_mode_drama"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w24" />
+
+
+    <!--顶部的3个点击按钮-自定义-->
+    <TextView
+        android:id="@+id/tv_custom_mode"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/custom_mode"
+        android:textColor="#00BAFF"
+        android:textSize="@dimen/tw_dp_w24" />
+
+
+</LinearLayout>

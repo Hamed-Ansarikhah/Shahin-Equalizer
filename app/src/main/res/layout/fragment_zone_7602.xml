@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--恢复默认-->
+    <ImageView
+        android:id="@+id/btn_balance_zoneR"
+        android:layout_width="@dimen/tw_dp_w54"
+        android:layout_height="@dimen/tw_dp_h54"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="@dimen/tw_dp_h50"
+        android:layout_marginRight="@dimen/tw_dp_w63"
+        android:clickable="true"
+        android:src="@drawable/btn_balance_7602" />
+
+    <!--喇叭1 加减按键-->
+    <include layout="@layout/ak7602_zone_volume1" />
+
+    <!--喇叭2 加减按键-->
+    <include layout="@layout/ak7602_zone_volume2" />
+
+    <!--喇叭3 加减按键-->
+    <include layout="@layout/ak7602_zone_volume3" />
+
+    <!--喇叭4 加减按键-->
+    <include layout="@layout/ak7602_zone_volume4" />
+
+    <com.hooshafzar.shahineq.widget.EqZoneView
+        android:id="@+id/EqZoneView"
+        android:layout_width="@dimen/tw_dp_w350"
+        android:layout_height="@dimen/tw_dp_h341"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w253"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/tw_dp_h129"
+        android:background="@drawable/zone_bg_left"
+        eq:zoneSizeH="43"
+        eq:zoneSizeW="42" />
+
+    <RelativeLayout
+        android:id="@+id/rl_rightsb"
+        android:layout_width="@dimen/tw_dp_w100"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w941"
+        android:orientation="vertical">
+
+        <VerticalSeekBar
+            android:id="@+id/seekbar_zy"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h300"
+            android:layout_centerInParent="true"
+            android:paddingLeft="6dp"
+            android:paddingRight="4dp"
+            android:background="@null"
+            android:max="14"
+            android:maxHeight="@dimen/tw_dp_w8"
+            android:progressDrawable="@drawable/ak7602_qvalue_progress"
+            android:thumb="@drawable/seek"
+            android:thumbOffset="0dp" />
+
+        <TextView
+            android:layout_below="@+id/seekbar_zy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h12"
+            android:gravity="center"
+            android:text="@string/gain"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w18" />
+
+        <TextView
+            android:id="@+id/tv_zone_zy"
+            android:layout_above="@+id/seekbar_zy"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h28"
+            android:layout_marginBottom="@dimen/tw_dp_h12"
+            android:background="@drawable/q_bg"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="@string/zone_zy"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w18" />
+
+    </RelativeLayout>
+
+
+    <TextView
+        android:layout_width="@dimen/tw_dp_w200"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/subw_gain"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w941"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_w18"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/tw_dp_w41"
+        />
+
+    <RelativeLayout
+        android:layout_width="@dimen/tw_dp_w120"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w1063"
+        android:orientation="vertical">
+
+        <com.hooshafzar.shahineq.widget.DoubleThumbVerticalSeekBar
+            android:id="@+id/seekbar_pl"
+            android:layout_width="@dimen/tw_dp_w120"
+            android:layout_height="@dimen/tw_dp_h300"
+            android:layout_centerInParent="true"
+            eq:ThumbNumber="1"
+            eq:Max="11"
+            eq:bottomMagin="4"
+            eq:isShowText="1"
+            eq:topMagin="6" />
+
+        <TextView
+            android:layout_below="@+id/seekbar_pl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h10"
+            android:gravity="left"
+            android:paddingLeft="@dimen/tw_dp_w8"
+            android:text="@string/zone_freq"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w18" />
+
+    </RelativeLayout>
+
+</RelativeLayout>

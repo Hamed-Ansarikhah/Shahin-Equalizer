@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/tw_dp_w604"
+    android:layout_height="@dimen/tw_dp_h130"
+    android:gravity="center"
+    android:background="@drawable/bg_eq_pop" >
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/eq_pop_q_0"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/tw_dp_h25" />
+
+    <SeekBar
+        android:id="@+id/seekbar_eq_pop"
+        android:layout_width="@dimen/tw_dp_w416"
+        android:layout_height="@dimen/tw_dp_h80"
+        android:layout_marginLeft="@dimen/tw_dp_w15"
+        android:layout_marginRight="@dimen/tw_dp_w15"
+        android:layout_marginTop="0dp"
+        android:background="@drawable/seek_bar_eq_pop_0"
+        android:max="73"
+        android:progressDrawable="@drawable/eq_pop_progress"
+        android:thumb="@drawable/seek"
+        android:paddingLeft="@dimen/tw_dp_w5"
+        android:paddingRight="@dimen/tw_dp_w5"
+        android:paddingTop="@dimen/tw_dp_h34"
+        android:paddingBottom="@dimen/tw_dp_h34"
+        android:thumbOffset="@dimen/tw_dp_w2" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/eq_pop_q_1"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/tw_dp_h25" />
+
+</LinearLayout>

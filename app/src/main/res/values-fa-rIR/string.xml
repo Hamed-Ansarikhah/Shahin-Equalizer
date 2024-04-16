@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="fader">Fader</string>
+    <string name="volume">میزان صدا</string>
+    <string name="loudness">بارگزاری</string>
+    <string name="master_volume">صدای اصلی</string>
+    <string name="bluetooth_talking_volume">صدای مکالمه</string>
+    <string name="bluetooth_ringtone">صدای زنگ اهنگ</string>
+    <string name="reverse_media_volume">صدا در حالت دنده عقب</string>
+    <string name="navigation_volume">صدای رهیاب</string>
+    <string name="driver">راننده</string>
+    <string name="all">همه</string>
+    <string name="front">جلو</string>
+    <string name="rear">عقب</string>
+    <string name="user">کاربر</string>
+
+</resources>

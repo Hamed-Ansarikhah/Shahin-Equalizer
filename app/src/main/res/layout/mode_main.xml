@@ -1,0 +1,19 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:layout_height="@dimen/tw_dp_h300">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_mode"
+            android:layout_width="@dimen/tw_dp_w870"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+
+
+</RelativeLayout>
+

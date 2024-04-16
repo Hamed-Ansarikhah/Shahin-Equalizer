@@ -1,0 +1,56 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        >
+
+        <TextView
+            android:layout_width="@dimen/tw_dp_w200"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w1"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:drawableLeft="@drawable/ic_gaopin"
+            android:maxLines="2"
+            android:text="@string/gaopin"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w25" />
+
+        <ImageView
+            android:id="@+id/iv_minus1"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/tw_dp_h116"
+            android:paddingLeft="@dimen/tw_dp_w1"
+            android:paddingRight="@dimen/tw_dp_w1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/btn_prev_ak7604" />
+
+        <com.hooshafzar.shahineq.widget.marqueeText
+            android:id="@+id/tv_volume1"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:ellipsize="marquee"
+            android:singleLine="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:gravity="center"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w24" />
+
+
+        <ImageView
+            android:id="@+id/iv_plus1"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/tw_dp_h116"
+            android:paddingLeft="@dimen/tw_dp_w1"
+            android:paddingRight="@dimen/tw_dp_w1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/btn_next_ak7604" />
+
+    </LinearLayout>
+
+</merge>

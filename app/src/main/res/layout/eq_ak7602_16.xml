@@ -1,0 +1,100 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--EQ背景的线-->
+    <ImageView
+        android:id="@+id/eq_bg"
+        android:layout_width="@dimen/tw_dp_w1221"
+        android:layout_height="@dimen/tw_dp_h180"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w12"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/eq_bg" />
+
+    <!--FC-->
+    <TextView
+        android:id="@+id/tv_fc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/eq_bg"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w15"
+        android:layout_marginTop="@dimen/tw_dp_h19"
+        android:text="@string/eq48_fc"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_h16" />
+
+    <!--Q-->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_fc"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w14"
+        android:layout_marginTop="@dimen/tw_dp_h11"
+        android:text="@string/eq48_q"
+        android:textColor="#FFF"
+        android:textSize="@dimen/tw_dp_h16" />
+
+    <!--EQ界面 顶部的曲线和底部的48个EQ进度条-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.hooshafzar.shahineq.widget.CustomHorizontalScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:fadingEdge="none"
+            android:scrollbars="none">
+
+            <!--eq曲线-->
+            <com.hooshafzar.shahineq.widget.AK7602EQGraphView
+                android:id="@+id/eq_graph"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent" />
+
+        </com.hooshafzar.shahineq.widget.CustomHorizontalScrollView>
+
+        <!--底部的48个EQ进度条-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerview"
+                android:layout_width="@dimen/tw_dp_w1200"
+                android:layout_height="match_parent" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/iv_page_next"
+        android:layout_width="@dimen/tw_dp_w50"
+        android:paddingLeft="@dimen/tw_dp_w10"
+        android:paddingRight="@dimen/tw_dp_w5"
+        android:layout_alignParentRight="true"
+        android:layout_height="match_parent"
+        android:layout_marginTop="10dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/page_next"/>
+
+    <ImageView
+        android:id="@+id/iv_page_prev"
+        android:visibility="gone"
+        android:layout_width="@dimen/tw_dp_w50"
+        android:paddingLeft="@dimen/tw_dp_w10"
+        android:paddingRight="@dimen/tw_dp_w5"
+        android:layout_alignParentRight="true"
+        android:layout_height="match_parent"
+        android:layout_marginTop="10dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/page_prev"/>
+
+</RelativeLayout>
+

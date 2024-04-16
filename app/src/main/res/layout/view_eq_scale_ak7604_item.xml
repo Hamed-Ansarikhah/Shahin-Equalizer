@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/tw_dp_w50"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical" >
+
+    <com.hooshafzar.shahineq.widget.VerticalSeekBar1
+        android:id="@+id/seekbar"
+        android:layout_width="@dimen/tw_dp_w42"
+        android:layout_height="@dimen/tw_dp_h180"
+        android:background="@drawable/s_progress0"
+        android:max="240"
+        android:maxHeight="6dp"
+        android:progressDrawable="@drawable/ak7602_eq_progress"
+        android:thumb="@drawable/seek"
+        android:layout_marginTop="@dimen/tw_dp_h10"
+        android:thumbOffset="0dp" />
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/seekbar"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/tw_dp_h20"
+        android:gravity="center"
+        android:tag="value"
+        android:visibility="visible"
+        android:text="@string/bass"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_w16" />
+    <TextView
+        android:id="@+id/tv_q"
+        android:layout_width="@dimen/tw_dp_w42"
+        android:layout_height="@dimen/tw_dp_h30"
+        android:layout_below="@id/tv_title"
+        android:background="@drawable/bg_di_ak"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:tag="value"
+        android:visibility="visible"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/tw_dp_w16" />
+
+</LinearLayout>

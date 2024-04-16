@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="EqScaleView">
+        <attr name="value" format="integer" />
+        <attr name="min" format="integer" />
+        <attr name="max" format="integer" />
+        <attr name="maxProgress" format="integer" />
+        <attr name="index" format="integer" />
+        <attr name="eqType" format="integer" />
+        <attr name="frequencyType">
+            <enum name="eq1" value="1" />
+            <enum name="eq2" value="2" />
+            <enum name="eq3" value="3" />
+            <enum name="eq4" value="4" />
+            <enum name="eq5" value="5" />
+            <enum name="eq6" value="6" />
+            <enum name="eq7" value="7" />
+            <enum name="eq8" value="8" />
+            <enum name="eq9" value="9" />
+            <enum name="eq10" value="10" />
+            <enum name="eq11" value="11" />
+            <enum name="eq12" value="12" />
+            <enum name="eq13" value="13" />
+            <enum name="eq14" value="14" />
+            <enum name="eq15" value="15" />
+            <enum name="eq16" value="16" />
+            <enum name="spdif" value="17" />
+            <enum name="center" value="18" />
+            <enum name="sub_gain" value="19" />
+            <enum name="sub_freq" value="20" />
+            <enum name="sub_w" value="21" />
+            <enum name="lound" value="22" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="EqFadingView">
+        <attr name="horizontalValue" format="integer" />
+        <attr name="verticalValue" format="integer" />
+        <attr name="maxZone" format="integer" />
+        <attr name="speakerDrawable" format="reference" />
+        <attr name="horizontalDrawable" format="reference" />
+        <attr name="verticalDrawable" format="reference" />
+        <attr name="FLDrawable" format="reference" />
+        <attr name="FRDrawable" format="reference" />
+        <attr name="RLDrawable" format="reference" />
+        <attr name="RRDrawable" format="reference" />
+        <attr name="RCenterDrawable" format="reference" />
+    </declare-styleable>
+    
+    <declare-styleable name="DounbleThumbSeekbar">
+        <attr name="textOffSetX" format="integer" />
+        <attr name="textOffSetY" format="integer" />
+        <attr name="textSize" format="integer" />
+        <attr name="textBg" format="reference" />
+        <attr name="backgroud" format="reference" />
+        <attr name="progressDrawable" format="reference" />
+        <attr name="thumb1" format="reference" />
+        <attr name="thumb2" format="reference" />
+        <attr name="maxValue" format="integer" />
+        <attr name="drawablePadding" format="integer" />
+        <attr name="dounbleSeekbarthumbOffSet" format="integer" />
+    </declare-styleable>
+    
+    <declare-styleable name="PickerView">
+        <attr name="textOffSet" format="integer" />
+        <attr name="pickerTextSize" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="Workspace">
+        <!-- The first screen the workspace should display. -->
+        <attr name="defaultScreen" format="integer"  />
+    </declare-styleable>
+
+    <declare-styleable name="EqZoneView">
+        <attr name="zoneSizeW" format="integer" />
+        <attr name="zoneSizeH" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="DoubleThumbVerticalSeekBar">
+        <attr name="ThumbSizeW" format="integer" />
+        <attr name="ThumbSizeH" format="integer" />
+        <attr name="Max" format="integer" />
+        <attr name="topMagin" format="integer" />
+        <attr name="bottomMagin" format="integer" />
+        <attr name="progressW" format="integer" />
+        <attr name="isShowText" format="integer" />
+        <attr name="ThumbNumber" format="integer" />
+    </declare-styleable>
+</resources>

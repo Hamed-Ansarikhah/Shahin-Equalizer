@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:layoutDirection="ltr"
+    android:orientation="horizontal">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="77dp"
+        android:background="@color/darkBlue"
+        />
+
+    <LinearLayout
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="80dp"
+        android:background="@drawable/bg_left"
+        android:id="@+id/lineRight"
+
+        android:layout_alignParentLeft="true"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:id="@+id/linearBalance"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:padding="10dp"
+                android:src="@drawable/selector_btn_balance"
+                />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/balance"
+                android:id="@+id/txtBalance"
+                android:textColor="@color/white"
+                android:textSize="22sp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="@drawable/new_shape"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="15dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:orientation="vertical"
+            android:id="@+id/linearFader"
+            android:layout_marginTop="10dp">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:src="@drawable/selector_btn_fader"
+                android:padding="10dp"
+                />
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/fader"
+                android:id="@+id/txtFader"
+                android:textColor="@color/white"
+                android:textSize="22sp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="@drawable/new_shape"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="15dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:orientation="vertical"
+            android:id="@+id/linearVolume"
+            android:layout_marginTop="10dp">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:src="@drawable/selector_btn_volume"
+                android:padding="10dp"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/volume"
+                android:id="@+id/txtVolume"
+                android:textColor="@color/white"
+                android:textSize="22sp"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="@drawable/new_shape"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="15dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <include
+        layout="@layout/eq_mode_layout_normal"
+        android:layout_width="200dp"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="200dp"
+        android:id="@+id/relativeVolume"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:layout_marginTop="80dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginTop="80dp"
+
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="10dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:gravity="left"
+                    android:layout_alignParentLeft="true"
+                    android:text="@string/master_volume"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:id="@+id/txtValueMaster"
+                    android:layout_marginRight="5dp"
+                    android:textColor="#FF9800"/>
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/minus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentLeft="true"
+                    android:id="@+id/imgMinusMaster"
+                    android:tint="@color/white"
+                    tools:ignore="UseAppTint" />
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/plus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentRight="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgPlusMaster"
+                    tools:ignore="UseAppTint" />
+
+                <SeekBar
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginLeft= "55dp"
+                    android:layout_marginRight="55dp"
+                    android:id="@+id/seekMaster"
+                    android:min="0"
+                    android:max="30"
+                    android:maxHeight="10dp"
+                    android:progressDrawable="@drawable/song_seekbar_style"
+                    android:thumb="@drawable/seek"
+                    android:thumbTint="@color/darkBlue"
+                    android:layout_marginBottom="5dp"/>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="10dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:gravity="left"
+                    android:layout_alignParentLeft="true"
+                    android:text="@string/bluetooth_talking_volume"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:id="@+id/txtValueBTTK"
+                    android:layout_marginRight="5dp"
+                    android:textColor="#FF9800"/>
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/minus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentLeft="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgMinusBTTKVolume"
+                    tools:ignore="UseAppTint" />
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/plus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentRight="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgPlusBTTKVolume"
+                    tools:ignore="UseAppTint" />
+
+                <SeekBar
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginLeft= "55dp"
+                    android:layout_marginRight="55dp"
+                    android:layout_marginBottom="10dp"
+                    android:min="0"
+                    android:max="30"
+                    android:maxHeight="10dp"
+                    android:progressDrawable="@drawable/song_seekbar_style"
+                    android:thumb="@drawable/seek"
+                    android:thumbTint="@color/darkBlue"
+                    android:id="@+id/seekBTTK"/>
+
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="10dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:gravity="left"
+                    android:layout_alignParentLeft="true"
+                    android:text="@string/bluetooth_ringtone"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:id="@+id/txtValueBTRingtone"
+                    android:layout_marginRight="5dp"
+                    android:textColor="#FF9800"/>
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/minus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentLeft="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgMinusBTRingtone"
+                    tools:ignore="UseAppTint" />
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/plus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentRight="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgPlusBTRingtone"
+                    tools:ignore="UseAppTint" />
+
+                <SeekBar
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginLeft= "55dp"
+                    android:layout_marginRight="55dp"
+                    android:layout_marginBottom="10dp"
+                    android:id="@+id/seekBTRingtone"
+                    android:maxHeight="10dp"
+                    android:thumbTint="@color/darkBlue"
+                    android:progressDrawable="@drawable/song_seekbar_style"
+                    android:thumb="@drawable/seek"
+                    android:min="0"
+                    android:max="30" />
+
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginTop="80dp"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="10dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:gravity="left"
+                    android:layout_alignParentLeft="true"
+                    android:text="@string/reverse_media_volume"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:id="@+id/txtValueReverse"
+                    android:layout_marginRight="5dp"
+                    android:textColor="#FF9800"/>
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/minus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentLeft="true"
+                    android:id="@+id/imgMinusReverse"
+                    android:tint="@color/white"
+                    tools:ignore="UseAppTint" />
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/plus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentRight="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgPlusReverse"
+                    tools:ignore="UseAppTint" />
+
+                <SeekBar
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginLeft= "55dp"
+                    android:layout_marginRight="55dp"
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/seekReverse"
+                    android:min="0"
+                    android:max="100"
+                    android:maxHeight="10dp"
+                    android:thumbTint="@color/darkBlue"
+                    android:progressDrawable="@drawable/song_seekbar_style"
+                    android:thumb="@drawable/seek" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="10dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:gravity="left"
+                    android:layout_alignParentLeft="true"
+                    android:text="@string/navigation_volume"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="5dp"
+                    android:textSize="18sp"
+                    android:layout_marginRight="5dp"
+                    android:id="@+id/txtValueNavigation"
+                    android:textColor="#FF9800"/>
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/minus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentLeft="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgMinusNavigation"
+                    tools:ignore="UseAppTint" />
+
+                <ImageView
+                    android:layout_width= "32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/plus"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentRight="true"
+                    android:tint="@color/white"
+                    android:id="@+id/imgPlusNavigation"
+                    tools:ignore="UseAppTint" />
+
+                <SeekBar
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginLeft= "55dp"
+                    android:layout_marginRight="55dp"
+                    android:min="0"
+                    android:max="100"
+                    android:id="@+id/seekNavigation"
+                    android:maxHeight="10dp"
+                    android:progressDrawable="@drawable/song_seekbar_style"
+                    android:thumb="@drawable/seek"
+                    android:thumbTint="@color/darkBlue"
+                    android:layout_marginBottom="5dp"/>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="50dp"
+                android:layout_marginLeft= "80dp"
+                android:layout_marginRight="80dp"
+                android:background="@drawable/reset_background"
+                android:id="@+id/relativeReset"
+                >
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/reset"
+                    android:padding="10dp"
+                    android:tint="@color/white"
+                    tools:ignore="UseAppTint" />
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="150dp"
+        android:layout_marginTop="85dp"
+        android:id="@+id/frameLayout"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/frame_background"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/main_frame_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="0dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="@dimen/tw_dp_w10"
+            android:layout_weight="1" />
+
+        <RadioGroup
+            android:id="@+id/rg_setting_item"
+            android:layout_width="@dimen/tw_dp_w200"
+            android:layout_height="@dimen/tw_dp_h40"
+            android:visibility="gone"
+            android:layout_marginLeft="@dimen/tw_dp_w50"
+            android:layout_marginTop="@dimen/tw_dp_h10"
+            android:background="@drawable/b_bg_normal"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_eq"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/btn_tab_normal_bg"
+                android:button="@null"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="@string/eq"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h25" />
+
+            <RadioButton
+                android:id="@+id/rb_zone"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/btn_tab_normal_bg"
+                android:button="@null"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="@string/zone"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h25" />
+        </RadioGroup>
+
+    </FrameLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:id="@+id/relativeMode"
+        android:layout_marginLeft="200dp"
+        android:layout_alignParentBottom="true"
+        >
+
+        <Switch
+            android:layout_width="150dp"
+            android:layout_height="70dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="70dp"
+            android:id="@+id/switchLoud"
+            android:thumb="@drawable/custom_selector"
+            android:track="@drawable/custom_track"
+            tools:ignore="UseSwitchCompatOrMaterialXml" />
+        <com.hooshafzar.shahineq.widget.EqScaleView
+            android:id="@+id/zone_sub_w"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w50"
+            android:gravity="center"
+            android:orientation="vertical"
+            eqType="1"
+            frequencyType="sub_w"
+            index="0"
+            max="3"
+            maxProgress="3"
+            android:visibility="gone"
+            min="0"
+
+            >
+
+            <include layout="@layout/view_eq_scale_normal" />
+        </com.hooshafzar.shahineq.widget.EqScaleView>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/loudness"
+            android:textColor="@color/white"
+            android:layout_toLeftOf="@id/switchLoud"
+            android:layout_centerVertical="true"
+            android:textSize="30sp"/>
+
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_arrow_left"
+            android:tint="@color/white"
+            android:layout_alignParentLeft="true"
+            android:id="@+id/imgPrev"
+            android:padding="20dp"
+            android:layout_marginLeft="40dp"
+            app:tint="@color/white"
+            tools:ignore="UseAppTint" />
+
+        <TextView
+            android:layout_width="180dp"
+            android:layout_height="50dp"
+            android:id="@+id/txtMode"
+            android:textSize="21sp"
+            android:textColor="@color/white"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="135dp"
+            android:background="@drawable/frame_background"
+            android:gravity="center"/>
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_arrow_right"
+            android:id="@+id/imgNext"
+            android:layout_alignParentLeft="true"
+            android:padding="20dp"
+            android:layout_marginLeft="310dp"
+            android:tint="@color/white"
+            app:tint="@color/white"
+            tools:ignore="UseAppTint" />
+
+    </RelativeLayout>
+
+</RelativeLayout>

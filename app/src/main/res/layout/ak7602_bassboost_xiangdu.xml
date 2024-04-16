@@ -1,0 +1,41 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="@dimen/tw_dp_w210"
+        android:layout_height="@dimen/tw_dp_h54"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w917"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/tw_dp_h408"
+        android:background="@drawable/btn_gaopinkuozhan_bg">
+
+        <ImageView
+            android:id="@+id/iv_plus4"
+            android:layout_width="@dimen/tw_dp_w50"
+            android:layout_height="@dimen/tw_dp_h54"
+            android:layout_alignParentLeft="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/btn_plus_7602" />
+
+        <ImageView
+            android:id="@+id/iv_minus4"
+            android:layout_width="@dimen/tw_dp_w50"
+            android:layout_height="@dimen/tw_dp_h54"
+            android:layout_alignParentRight="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/btn_minus_7602" />
+
+        <TextView
+            android:id="@+id/tv_volume4"
+            android:layout_width="@dimen/tw_dp_w110"
+            android:layout_height="match_parent"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#FFF"
+            android:textSize="@dimen/tw_dp_w24" />
+
+    </RelativeLayout>
+
+</merge>

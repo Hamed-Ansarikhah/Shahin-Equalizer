@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:eq="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/expert_mode"
+        android:layout_width="@dimen/tw_dp_w470"
+        android:layout_height="match_parent"
+        android:background="@drawable/left_bg_bass_boost_ak7604"
+        android:layout_centerVertical="true"
+        android:gravity="center"
+        android:orientation="vertical" >
+
+
+        <!--高频扩展 加减切换模式-->
+        <include layout="@layout/ak7604_bassboost_gaopinkuozhan" />
+
+        <!--压缩效果器 加减切换模式-->
+        <include layout="@layout/ak7604_bassboost_yasuoxiaoguo" />
+
+        <!--环绕音 加减切换模式-->
+        <include layout="@layout/ak7604_bassboost_huanraoyin" />
+
+        <!--响度 加减切换模式-->
+        <include layout="@layout/ak7604_bassboost_xiangdu" />
+
+        <!--响度 加减切换模式-->
+        <include layout="@layout/ak7604_bassboost_yinse" />
+
+    </LinearLayout>
+
+    <com.hooshafzar.shahineq.widget.AK7604EqBassFilterView
+        android:id="@+id/center_car"
+        android:layout_width="@dimen/tw_dp_h400"
+        android:layout_height="@dimen/tw_dp_h400"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/tw_dp_w540"
+        android:layout_marginTop="@dimen/tw_dp_h130"
+        android:background="@drawable/zone_bg_left_ak7604"
+        eq:zoneSizeH="43"
+        eq:zoneSizeW="42" />
+
+
+    <LinearLayout
+        android:id="@+id/zuo_layout"
+        android:layout_width="@dimen/tw_dp_w180"
+        android:layout_height="@dimen/tw_dp_h531"
+        android:layout_marginRight="@dimen/tw_dp_w103"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_diyinpao_ak7604"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/bass_boost"
+            android:textColor="#FFF"
+            android:layout_marginTop="@dimen/tw_dp_h10"
+            android:textSize="@dimen/tw_dp_h20"
+            />
+
+        <VerticalSeekBar
+            android:id="@+id/seekbar_left"
+            android:layout_width="@dimen/tw_dp_w42"
+            android:layout_height="@dimen/tw_dp_h268"
+            android:layout_marginTop="@dimen/tw_dp_h26"
+            android:layout_gravity="center_horizontal"
+            android:max="120"
+            android:maxHeight="6dp"
+            android:progressDrawable="@drawable/ak7602_qvalue_progress"
+            android:thumb="@drawable/seek"
+            android:thumbOffset="2dp" />
+
+        <com.hooshafzar.shahineq.widget.PickerView2
+            android:id="@+id/bass_freq_front"
+            android:layout_width="@dimen/tw_dp_w137"
+            android:layout_height="@dimen/tw_dp_h130"
+            android:layout_marginTop="@dimen/tw_dp_h60" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btn_balance_bass"
+        android:layout_width="@dimen/tw_dp_w108"
+        android:layout_height="@dimen/tw_dp_h51"
+        android:layout_marginTop="@dimen/tw_dp_h50"
+        android:background="@drawable/btn_def"
+        android:clickable="true"
+        android:layout_alignRight="@id/center_car"
+        android:gravity="center"
+        android:singleLine="true"
+        android:text="@string/defaut"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/tw_dp_h20" />
+
+</RelativeLayout>

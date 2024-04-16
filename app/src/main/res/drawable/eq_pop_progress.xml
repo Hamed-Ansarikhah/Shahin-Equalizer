@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:id="@android:id/background">
+		<shape>
+			<corners android:radius="@dimen/tw_dp_w6" />
+			<gradient
+				android:endColor="#000"
+				android:startColor="#000" />
+			<solid android:color="#000" />
+            <stroke android:width="@dimen/tw_dp_w2" android:color="#000" />
+		</shape>
+	</item>
+
+	<item android:id="@android:id/progress">
+		<clip>
+			<shape>
+				<corners android:radius="@dimen/tw_dp_w6" />
+				<gradient
+					android:startColor="#8B7AD5"
+					android:endColor="#512CC0"
+					android:angle="0"
+					/>
+				<stroke android:width="@dimen/tw_dp_w2" android:color="#000" />
+			</shape>
+		</clip>
+	</item>
+</layer-list>

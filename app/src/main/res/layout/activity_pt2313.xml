@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pt2313"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="ResAuto"
+    android:orientation="vertical" >
+
+    <RadioGroup
+        android:id="@+id/rg_setting_item"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h72"
+        android:background="@drawable/b_bg_pt2313"
+        android:orientation="horizontal" >
+
+        <RadioButton
+            android:id="@+id/rb_eq"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/btn_tab_pt2313_bg"
+            android:button="@null"
+            android:gravity="center"
+            android:text="@string/eq"
+            android:textColor="@drawable/color_text_pt2313"
+            android:textSize="@dimen/tw_dp_h25" />
+
+
+        <RadioButton
+            android:id="@+id/rb_zone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/btn_tab_pt2313_bg"
+            android:button="@null"
+            android:gravity="center"
+            android:text="@string/zone"
+            android:textColor="@drawable/color_text_pt2313"
+            android:textSize="@dimen/tw_dp_h25" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal" >
+
+        <include layout="@layout/eq_mode_layout_pt2313" />
+
+        <FrameLayout
+            android:id="@+id/main_frame_layout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="0dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginTop="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+</LinearLayout>
