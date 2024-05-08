@@ -19,12 +19,14 @@
         <!-- Status bar color. -->
         <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
 
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowActionBar">false</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentOverlay">@null</item>      <!-- Customize your theme here. -->
-        <item name="android:windowAnimationStyle">@null</item>
+
     </style>
+
+<!--    <item name="android:windowNoTitle">true</item>-->
+<!--    <item name="android:windowActionBar">false</item>-->
+<!--    <item name="android:windowFullscreen">true</item>-->
+<!--    <item name="android:windowContentOverlay">@null</item>      &lt;!&ndash; Customize your theme here. &ndash;&gt;-->
+<!--    <item name="android:windowAnimationStyle">@null</item>-->
 
     <style name="TransparentCompat" parent="Base.Theme.Transparent">
         <item name="android:windowNoTitle">true</item>

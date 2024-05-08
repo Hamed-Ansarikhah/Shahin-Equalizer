@@ -7,6 +7,8 @@ import android.util.Log;
 
 import com.hooshafzar.shahineq.activity.NormalActivity;
 
+import java.lang.ref.WeakReference;
+
 
 public class VolumeLevelReceiver extends BroadcastReceiver {
     @Override
@@ -15,9 +17,12 @@ public class VolumeLevelReceiver extends BroadcastReceiver {
         try {
             int level = intent.getExtras().getInt("level",15);
             if(level>=0){
-                NormalActivity normalActivity = NormalActivity.instance.get() ;
-                if(normalActivity !=null){
-                    normalActivity.seekMaster.setProgress(level);
+                WeakReference<NormalActivity> normalActivityReference = NormalActivity.instance;
+                if(normalActivityReference!=null) {
+                    NormalActivity normalActivity = normalActivityReference.get();
+                    if (normalActivity != null) {
+                        normalActivity.seekMaster.setProgress(level);
+                    }
                 }
             }
             Log.i("VolumeLevelReceiver","LEVEL = "+level);

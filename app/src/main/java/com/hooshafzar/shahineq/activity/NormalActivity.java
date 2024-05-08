@@ -85,7 +85,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_normal);
 		instance = new WeakReference<>(this) ;
-		getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+//		getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
 		sharedpreferences = getApplicationContext().getSharedPreferences("MyPREFERENCES", getApplicationContext().MODE_PRIVATE);
 		editor = sharedpreferences.edit();
 		fm = getFragmentManager();
