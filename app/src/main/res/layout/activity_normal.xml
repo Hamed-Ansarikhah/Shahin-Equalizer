@@ -19,34 +19,33 @@
     <LinearLayout
         android:layout_width="150dp"
         android:layout_height="match_parent"
-        android:layout_marginTop="80dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/bg_left"
         android:id="@+id/lineRight"
-
         android:layout_alignParentLeft="true"
         android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="125dp"
+            android:gravity="center"
             android:id="@+id/linearBalance"
             android:orientation="vertical">
             <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="70dp"
+                android:layout_width="40dp"
+                android:layout_height="50dp"
+                android:background="@drawable/selector_btn_balance"
                 android:padding="10dp"
-                android:src="@drawable/selector_btn_balance"
                 />
-
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="5dp"
                 android:gravity="center"
                 android:text="@string/balance"
                 android:id="@+id/txtBalance"
-                android:textColor="@color/white"
+                android:textColor="@color/lightBlue"
                 android:textSize="22sp"/>
 
             <View
@@ -54,19 +53,19 @@
                 android:layout_height="3dp"
                 android:background="@drawable/new_shape"
                 android:layout_marginLeft="15dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="15dp"/>
+                android:layout_marginRight="20dp"/>
 
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="125dp"
             android:orientation="vertical"
             android:id="@+id/linearFader"
+            android:gravity="center"
             android:layout_marginTop="10dp">
             <ImageView
-                android:layout_width="match_parent"
+                android:layout_width="80dp"
                 android:layout_height="70dp"
                 android:src="@drawable/selector_btn_fader"
                 android:padding="10dp"
@@ -76,7 +75,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="5dp"
                 android:gravity="center"
                 android:text="@string/fader"
                 android:id="@+id/txtFader"
@@ -88,19 +87,19 @@
                 android:layout_height="3dp"
                 android:background="@drawable/new_shape"
                 android:layout_marginLeft="15dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="15dp"/>
+                android:layout_marginRight="20dp"/>
 
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="125dp"
             android:orientation="vertical"
+            android:gravity="center"
             android:id="@+id/linearVolume"
             android:layout_marginTop="10dp">
             <ImageView
-                android:layout_width="match_parent"
+                android:layout_width="80dp"
                 android:layout_height="70dp"
                 android:src="@drawable/selector_btn_volume"
                 android:padding="10dp"
@@ -109,7 +108,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="5dp"
                 android:gravity="center"
                 android:text="@string/volume"
                 android:id="@+id/txtVolume"
@@ -120,8 +119,7 @@
                 android:layout_height="3dp"
                 android:background="@drawable/new_shape"
                 android:layout_marginLeft="15dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="15dp"/>
+                android:layout_marginRight="20dp"/>
 
         </LinearLayout>
 
@@ -135,18 +133,19 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginLeft="200dp"
+        android:layout_marginLeft="150dp"
         android:id="@+id/relativeVolume"
         android:orientation="horizontal"
         android:visibility="gone"
-        android:layout_marginTop="80dp">
+        android:background="@drawable/frame_background"
+        android:layout_marginTop="20dp">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginTop="80dp"
-
+            android:layout_marginTop="60dp"
+            android:layout_marginLeft="10dp"
             android:orientation="vertical">
 
             <RelativeLayout
@@ -181,6 +180,7 @@
                     android:src="@drawable/minus"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgMinusMaster"
                     android:tint="@color/white"
                     tools:ignore="UseAppTint" />
@@ -191,6 +191,7 @@
                     android:src="@drawable/plus"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
+                    android:layout_marginBottom="5dp"
                     android:tint="@color/white"
                     android:id="@+id/imgPlusMaster"
                     tools:ignore="UseAppTint" />
@@ -242,6 +243,7 @@
                     android:layout_width= "32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/minus"
+                    android:layout_marginBottom="5dp"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
                     android:tint="@color/white"
@@ -255,6 +257,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgPlusBTTKVolume"
                     tools:ignore="UseAppTint" />
 
@@ -310,6 +313,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
                     android:tint="@color/white"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgMinusBTRingtone"
                     tools:ignore="UseAppTint" />
 
@@ -320,6 +324,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgPlusBTRingtone"
                     tools:ignore="UseAppTint" />
 
@@ -347,7 +352,8 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginTop="80dp"
+            android:layout_marginTop="60dp"
+            android:layout_marginLeft="10dp"
             android:orientation="vertical">
 
             <RelativeLayout
@@ -380,6 +386,7 @@
                     android:layout_width= "32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/minus"
+                    android:layout_marginBottom="5dp"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
                     android:id="@+id/imgMinusReverse"
@@ -393,6 +400,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgPlusReverse"
                     tools:ignore="UseAppTint" />
 
@@ -447,6 +455,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
                     android:tint="@color/white"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgMinusNavigation"
                     tools:ignore="UseAppTint" />
 
@@ -457,6 +466,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
+                    android:layout_marginBottom="5dp"
                     android:id="@+id/imgPlusNavigation"
                     tools:ignore="UseAppTint" />
 
@@ -503,7 +513,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginLeft="150dp"
-        android:layout_marginTop="85dp"
+        android:layout_marginTop="20dp"
         android:id="@+id/frameLayout"
         android:layout_marginBottom="5dp"
         android:background="@drawable/frame_background"
@@ -603,7 +613,7 @@
             android:textColor="@color/white"
             android:layout_toLeftOf="@id/switchLoud"
             android:layout_centerVertical="true"
-            android:textSize="30sp"/>
+            android:textSize="22sp"/>
 
 
         <ImageView

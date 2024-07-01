@@ -97,7 +97,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 			mTWUtil.write(0x0101, 0xff);
 			mTWUtil.write(0x010a, 0xff);
 		}
-
+		linearBalance.setSelected(true);
 	}
 
 
@@ -386,6 +386,9 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				relativeVolume.setVisibility(View.GONE);
 				frameLayout.setVisibility(View.VISIBLE);
 				relativeMode.setVisibility(View.VISIBLE);
+				linearBalance.setSelected(true);
+				linearFader.setSelected(false);
+				linearVolume.setSelected(false);
 				txtBalance.setTextColor(getResources().getColor(R.color.lightBlue));
 				txtFader.setTextColor(getResources().getColor(R.color.white));
 				txtVolume.setTextColor(getResources().getColor(R.color.white));
@@ -400,7 +403,9 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 
 //                mTWUtil.write(0x8201,0 ,0x75);//hide volume dialog
 
-
+				linearBalance.setSelected(false);
+				linearFader.setSelected(true);
+				linearVolume.setSelected(false);
 				relativeVolume.setVisibility(View.GONE);
 				relativeMode.setVisibility(View.GONE);
 				frameLayout.setVisibility(View.VISIBLE);
@@ -415,6 +420,9 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				break;
 
 			case R.id.linearVolume:
+				linearBalance.setSelected(false);
+				linearFader.setSelected(false);
+				linearVolume.setSelected(true);
 				frameLayout.setVisibility(View.GONE);
 				relativeMode.setVisibility(View.GONE);
 				relativeVolume.setVisibility(View.VISIBLE);

@@ -13,7 +13,7 @@
         android:layout_toLeftOf="@id/eq_group"
         android:layout_marginRight="6dp"
         android:id="@+id/view"
-        android:layout_marginTop="70dp"
+        android:layout_marginTop="55dp"
         />
 
 
@@ -23,7 +23,7 @@
         android:layout_toLeftOf="@id/view"
         android:text="10db"
         android:textColor="@color/yellow"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="47dp"
         android:textSize="12sp"
         android:layout_marginRight="5dp"/>
     <TextView
@@ -32,7 +32,7 @@
         android:layout_toLeftOf="@id/view"
         android:text="0"
         android:textColor="@color/yellow"
-        android:layout_marginTop="200dp"
+        android:layout_marginTop="182dp"
         android:textSize="12sp"
         android:layout_marginRight="5dp"/>
     <TextView
@@ -41,7 +41,7 @@
         android:layout_toLeftOf="@id/view"
         android:text="-10db"
         android:textColor="@color/yellow"
-        android:layout_marginTop="335dp"
+        android:layout_marginTop="319dp"
         android:textSize="12sp"
         android:layout_marginRight="5dp"/>
 
