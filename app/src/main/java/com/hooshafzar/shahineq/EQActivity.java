@@ -61,6 +61,8 @@ public class EQActivity extends Activity {
 				intent.setClass(this, PT2313Activity.class);
 				break;
 			}
+
+
 			case Constant.EQ_ROHM: {
 				intent.setClass(this, RohmActivity.class);
 				break;

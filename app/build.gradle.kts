@@ -30,6 +30,20 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+    signingConfigs {
+        getByName("debug") {
+            keyAlias = "android"
+            keyPassword = "dofun8888"
+            storeFile = file("../platform.jks")
+            storePassword = "dofun8888"
+        }
+        create("release") {
+            keyAlias = "android"
+            keyPassword = "dofun8888"
+            storeFile = file("../platform.jks")
+            storePassword = "dofun8888"
+        }
+    }
 }
 
 dependencies {
