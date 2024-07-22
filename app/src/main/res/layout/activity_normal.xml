@@ -136,6 +136,7 @@
         android:layout_marginLeft="150dp"
         android:id="@+id/relativeVolume"
         android:orientation="horizontal"
+        android:layout_marginBottom="5dp"
         android:visibility="gone"
         android:background="@drawable/frame_background"
         android:layout_marginTop="20dp">
@@ -525,6 +526,7 @@
             android:layout_height="match_parent"
             android:layout_marginLeft="0dp"
             android:layout_marginTop="5dp"
+
             android:layout_marginRight="@dimen/tw_dp_w10"
             android:layout_weight="1" />
 

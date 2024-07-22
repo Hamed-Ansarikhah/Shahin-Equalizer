@@ -429,6 +429,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				txtBalance.setTextColor(getResources().getColor(R.color.white));
 				txtFader.setTextColor(getResources().getColor(R.color.white));
 				txtVolume.setTextColor(getResources().getColor(R.color.lightBlue));
+
 				break;
 
 			case R.id.imgNext:
