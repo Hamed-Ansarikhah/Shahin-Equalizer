@@ -9,12 +9,16 @@
     android:layoutDirection="ltr"
     android:orientation="horizontal">
 
+
+
     <View
         android:layout_width="match_parent"
         android:layout_height="2dp"
         android:layout_marginTop="10dp"
         android:background="@color/darkBlue"
         />
+
+
 
     <LinearLayout
         android:layout_width="150dp"
@@ -24,6 +28,7 @@
         android:id="@+id/lineRight"
         android:layout_alignParentLeft="true"
         android:orientation="vertical">
+
 
         <LinearLayout
             android:layout_width="match_parent"
