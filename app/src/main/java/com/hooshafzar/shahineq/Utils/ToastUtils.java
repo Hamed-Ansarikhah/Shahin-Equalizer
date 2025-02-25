@@ -36,6 +36,7 @@ public class ToastUtils {
 //	public static final int LENGTH_LONG = 2;
 //	public static final int LENGTH_LONGLONG = 3;
 //
+
 //	private ToastUtils() {
 //		throw new UnsupportedOperationException("u can't instantiate me...");
 //	}
