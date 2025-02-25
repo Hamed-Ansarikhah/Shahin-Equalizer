@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
@@ -105,11 +106,11 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 	@SuppressLint("SetTextI18n")
 	private void initValue() {
 
-		masterPos = sharedpreferences.getInt("masterPos", 0);
-		bttkPos = sharedpreferences.getInt("bttkPos", 0);
-		btRingtonePos = sharedpreferences.getInt("btRingtonePos", 0);
-		reversePos = sharedpreferences.getInt("reversePos", 0);
-		navigationPos = sharedpreferences.getInt("navigationPos", 0);
+		masterPos = sharedpreferences.getInt("masterPos", 15);
+		bttkPos = sharedpreferences.getInt("bttkPos", 15);
+		btRingtonePos = sharedpreferences.getInt("btRingtonePos", 15);
+		reversePos = sharedpreferences.getInt("reversePos", 100);
+		navigationPos = sharedpreferences.getInt("navigationPos", 100);
 		switchState = sharedpreferences.getBoolean("switchState" , true);
 		if (switchState){
 			switchLoud.setChecked(true);
@@ -530,13 +531,13 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				masterPos -- ;
 				seekMaster.setProgress(masterPos);
 				editor.putInt("masterPos" , masterPos).apply();
-				mTWUtil.write(0x0203, 0x01, masterPos);
+				mTWUtil.write(0x0203, 0x01, Math.round((float)masterPos*(3f/4f)));
 				break;
 			case R.id.imgPlusMaster:
 				masterPos ++ ;
 				seekMaster.setProgress(masterPos);
 				editor.putInt("masterPos" , masterPos).apply();
-				mTWUtil.write(0x0203, 0x01, masterPos);
+				mTWUtil.write(0x0203, 0x01, Math.round((float)masterPos*(3f/4f)));
 				break;
 
 
@@ -651,7 +652,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 
 				if(fromUser){
 //                    mTWUtil.write(0x8201,progress ,0x75);
-					mTWUtil.write(0x0203, 0x01, progress);
+					mTWUtil.write(0x0203, 0x01, Math.round((float)progress*(3f/4f)));
 				}
 
 
@@ -700,17 +701,23 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 
 	@Override
 	public void onStopTrackingTouch(SeekBar seekBar) {
+
+		AudioManager mAudioManager = (AudioManager)getSystemService(AUDIO_SERVICE);
+
 		switch (seekBar.getId()){
 			case R.id.seekMaster :
 				editor.putInt("masterPos" , masterPos).apply();
 				break;
 			case R.id.seekBTTK:
 				editor.putInt("bttkPos" , bttkPos).apply();
-				sendVolumeLevelBroadcast(this,"BTTALKINGVOLUME",bttkPos,"com.tw.bt");
+//				sendVolumeLevelBroadcast(this,"BTTALKINGVOLUME",bttkPos,"com.tw.bt");
+				mAudioManager.setStreamVolume(AudioManager.STREAM_VOICE_CALL, Math.round((float) bttkPos*15f/40f), 0);
+
 				break;
 			case R.id.seekBTRingtone:
 				editor.putInt("btRingtonePos" , btRingtonePos).apply();
-				sendVolumeLevelBroadcast(this,"BTRINGVOLUME",btRingtonePos,"com.tw.bt");
+//				sendVolumeLevelBroadcast(this,"BTRINGVOLUME",btRingtonePos,"com.tw.bt");
+				mAudioManager.setStreamVolume(AudioManager.STREAM_RING, Math.round((float) btRingtonePos*15f/40f), 0);
 				break;
 			case R.id.seekReverse:
 				editor.putInt("reversePos" , reversePos).apply();

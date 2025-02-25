@@ -39,6 +39,7 @@ public  class NormalZoneFragment extends BaseFragment<NormalZoneSoundView, Norma
 	public void onCreate(Bundle savedInstanceState) {
 		// TODO Auto-generated method stub
 		super.onCreate(savedInstanceState);
+
 	}
 
 	@Override

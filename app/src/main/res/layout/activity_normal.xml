@@ -206,7 +206,7 @@
                     android:layout_marginRight="55dp"
                     android:id="@+id/seekMaster"
                     android:min="0"
-                    android:max="30"
+                    android:max="40"
                     android:maxHeight="10dp"
                     android:progressDrawable="@drawable/song_seekbar_style"
                     android:thumb="@drawable/seek"
@@ -271,7 +271,7 @@
                     android:layout_marginRight="55dp"
                     android:layout_marginBottom="10dp"
                     android:min="0"
-                    android:max="30"
+                    android:max="40"
                     android:maxHeight="10dp"
                     android:progressDrawable="@drawable/song_seekbar_style"
                     android:thumb="@drawable/seek"
@@ -343,7 +343,7 @@
                     android:progressDrawable="@drawable/song_seekbar_style"
                     android:thumb="@drawable/seek"
                     android:min="0"
-                    android:max="30" />
+                    android:max="40" />
 
 
             </RelativeLayout>

@@ -1,18 +1,36 @@
+//pluginManagement {
+//    repositories {
+//        google()
+//        mavenCentral()
+//        gradlePluginPortal()
+//    }
+//}
+//dependencyResolutionManagement {
+//    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+//    repositories {
+//        google()
+//        mavenCentral()
+//    }
+//}
+
 pluginManagement {
     repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
+        maven{
+            url = uri("http://192.168.190.120:8081/repository/android/")
+            isAllowInsecureProtocol = true
+
+        }
     }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
-        mavenCentral()
+        maven{
+            url = uri("http://192.168.190.120:8081/repository/android/")
+            isAllowInsecureProtocol = true
+        }
     }
 }
 
 rootProject.name = "Main EQ Shahin 10"
 include(":app")
- 
