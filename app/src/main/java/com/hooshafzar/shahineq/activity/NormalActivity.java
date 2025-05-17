@@ -111,12 +111,34 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		btRingtonePos = sharedpreferences.getInt("btRingtonePos", 15);
 		reversePos = sharedpreferences.getInt("reversePos", 100);
 		navigationPos = sharedpreferences.getInt("navigationPos", 100);
-		switchState = sharedpreferences.getBoolean("switchState" , true);
-		if (switchState){
+		
+		// Check if it's the first time running the app
+		boolean isFirstRun = sharedpreferences.getBoolean("isFirstRun", true);
+		
+		switchState = sharedpreferences.getBoolean("switchState", true);
+		
+		// If it's the first run, explicitly initialize hardware state before setting UI
+		if (isFirstRun) {
+			// First initialize hardware state without affecting UI
+			// Reset hardware state first (always send 0 command first)
+			mTWUtil.write(0x0101, 0x05, 0);
+			
+			// Then set to desired value based on preferences
+			if (switchState) {
+				mTWUtil.write(0x0101, 0x05, 3);
+			}
+			
+			// Mark as not first run anymore
+			editor.putBoolean("isFirstRun", false).apply();
+		}
+		
+		// Now set the UI state after hardware is initialized
+		if (switchState) {
 			switchLoud.setChecked(true);
-		}else {
+		} else {
 			switchLoud.setChecked(false);
 		}
+		
 		switchLoud.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
 			@Override
 			public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
