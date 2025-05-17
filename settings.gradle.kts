@@ -1,36 +1,24 @@
-//pluginManagement {
-//    repositories {
-//        google()
-//        mavenCentral()
-//        gradlePluginPortal()
-//    }
-//}
-//dependencyResolutionManagement {
-//    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-//    repositories {
-//        google()
-//        mavenCentral()
-//    }
-//}
-
 pluginManagement {
     repositories {
-        maven{
-            url = uri("http://192.168.190.120:8081/repository/android/")
-            isAllowInsecureProtocol = true
-
-        }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = uri("https://jitpack.io") }
     }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven{
-            url = uri("http://192.168.190.120:8081/repository/android/")
-            isAllowInsecureProtocol = true
-        }
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+        maven("https://maven.myket.ir/")
+
+
     }
 }
 
+
 rootProject.name = "Main EQ Shahin 10"
 include(":app")
+include(":baselineprofile")

@@ -531,13 +531,13 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				masterPos -- ;
 				seekMaster.setProgress(masterPos);
 				editor.putInt("masterPos" , masterPos).apply();
-				mTWUtil.write(0x0203, 0x01, Math.round((float)masterPos*(3f/4f)));
+				mTWUtil.write(0x0203, 0x01, masterPos);
 				break;
 			case R.id.imgPlusMaster:
 				masterPos ++ ;
 				seekMaster.setProgress(masterPos);
 				editor.putInt("masterPos" , masterPos).apply();
-				mTWUtil.write(0x0203, 0x01, Math.round((float)masterPos*(3f/4f)));
+				mTWUtil.write(0x0203, 0x01, masterPos);
 				break;
 
 
@@ -652,7 +652,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 
 				if(fromUser){
 //                    mTWUtil.write(0x8201,progress ,0x75);
-					mTWUtil.write(0x0203, 0x01, Math.round((float)progress*(3f/4f)));
+					mTWUtil.write(0x0203, 0x01, progress);
 				}
 
 
