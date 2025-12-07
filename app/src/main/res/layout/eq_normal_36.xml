@@ -8,25 +8,25 @@
 
     <View
         android:layout_width="30dp"
-        android:layout_height="282dp"
-        android:background="@drawable/ranges"
+        android:layout_height="252dp"
+        android:background="@drawable/ranges2"
         android:layout_toLeftOf="@id/eq_group"
         android:layout_marginRight="6dp"
         android:id="@+id/view"
-        android:layout_marginTop="55dp"
+        android:layout_marginTop="66dp"
         />
 
 
-    <TextView
+    <com.hooshafzar.shahineq.widget.MultiLangTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toLeftOf="@id/view"
-        android:text="10db"
+        android:text="7dB"
         android:textColor="@color/yellow"
         android:layout_marginTop="47dp"
         android:textSize="12sp"
         android:layout_marginRight="5dp"/>
-    <TextView
+    <com.hooshafzar.shahineq.widget.MultiLangTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toLeftOf="@id/view"
@@ -35,11 +35,11 @@
         android:layout_marginTop="182dp"
         android:textSize="12sp"
         android:layout_marginRight="5dp"/>
-    <TextView
+    <com.hooshafzar.shahineq.widget.MultiLangTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toLeftOf="@id/view"
-        android:text="-10db"
+        android:text="-7dB"
         android:textColor="@color/yellow"
         android:layout_marginTop="319dp"
         android:textSize="12sp"

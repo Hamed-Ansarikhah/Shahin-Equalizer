@@ -87,12 +87,18 @@ public class Constant {
 			{6, 7, 6, 8, 9, 8, 9, 7, 9, 11, 13, 11, 9, 7, 9, 10, 9, 10, 9, 11, 13, 11, 10, 11, 8, 7, 8, 10, 9, 10, 9, 8, 9, 8, 7, 8}, // 城市
 			{5, 7, 5, 8, 9, 8, 10, 12, 10, 9, 8, 9, 8, 10, 11, 12, 11, 10, 8, 9, 8, 6, 7, 6, 7, 10, 11, 12, 13, 12, 9, 7, 9, 7, 4, 3} // 电子
 	};
-	public static final String[] eqTitles_36 = {"32HZ", "50HZ", "80HZ", "150HZ", "200HZ", "250HZ", "300HZ", "400HZ", "500HZ", "700HZ", "800HZ", "900HZ",
-			"1.0KHZ", "1.2KHZ", "1.5KHZ", "1.75KHZ", "2.0KHZ", "2.5KHZ", "2.8KHZ", "3.2KHZ", "4.0KHZ", "5.0KHZ", "6.4KHZ", "7.5KHZ",
-			"8.0KHZ", "9.0KHZ", "10KHZ", "10.5KHZ", "11KHZ", "11.5KHZ", "12.5KHZ", "13KHZ", "13.5KHZ", "14KHZ", "14.5KHZ", "15KHZ"
+	public static final String[] eqTitles_36 = {"32hz", "50hz", "80hz", "150hz", "200hz", "250hz", "300hz", "400hz", "500hz", "700hz", "800hz", "900hz",
+			"1.0k", "1.2k", "1.5k", "1.75k", "2.0k", "2.5k", "2.8k", "3.2k", "4.0k", "5.0k", "6.4k", "7.5k",
+			"8.0k", "9.0k", "10k", "10.5k", "11k", "11.5k", "12.5k", "13k", "13.5k", "14k", "14.5k", "15k"
 	};
+//	public static final String[] eqTitles_36 = {"32hz", "50hz", "80hz", "150hz", "200hz", "250hz", "300hz", "400hz", "500hz", "700hz", "800hz", "900hz",
+//			"1.0khz", "1.2khz", "1.5khz", "1.75khz", "2.0khz", "2.5khz", "2.8khz", "3.2khz", "4.0khz", "5.0khz", "6.4khz", "7.5khz",
+//			"8.0khz", "9.0khz", "10khz", "10.5khz", "11khz", "11.5khz", "12.5khz", "13khz", "13.5khz", "14khz", "14.5khz", "15khz"
+//	};
 	public static final String[] eqTitles_12 = {"60HZ", "80HZ", "100HZ", "120HZ", "500HZ", "1KHZ", "1.5KHZ", "2KHZ", "7.5KHZ", "10KHZ", "12.5KHZ", "15KHZ"
 	};
+//	public static final String[] eqTitles_12 = {"60HZ", "80HZ", "100HZ", "120HZ", "500HZ", "1KHZ", "1.5KHZ", "2KHZ", "7.5KHZ", "10KHZ", "12.5KHZ", "15KHZ"
+//	};
 	public static final String[] eqTitles_pt2313 = {"60HZ", "80HZ", "100HZ", "120HZ", "500HZ", "1KHZ", "1.5KHZ", "2KHZ", "7.5KHZ", "10KHZ", "12.5KHZ", "15KHZ"
 	};
 

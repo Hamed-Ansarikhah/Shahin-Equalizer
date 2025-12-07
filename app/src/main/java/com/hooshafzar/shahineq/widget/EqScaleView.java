@@ -66,8 +66,8 @@ public class EqScaleView extends LinearLayout implements
 
 	// private static final String TAG = EqScaleView.class.getSimpleName();
 	private int maxValue = 14;
-	private TextView titleTxt;
-	private TextView tv_q;
+	private MultiLangTextView titleTxt;
+	private MultiLangTextView tv_q;
 	// private TextView valueTxt;
 	private VerticalSeekBar scaleBar;
 	private int frequencyType = FrequencyType.eq1;
@@ -76,7 +76,7 @@ public class EqScaleView extends LinearLayout implements
 	private OnValueChangeListener listener;
 	private int progressMax = 24;
 	private int index = -1;
-	private TextView valueTxt;
+	private MultiLangTextView valueTxt;
 	public boolean fromUser;
 	private Context context;
 
@@ -126,9 +126,9 @@ public class EqScaleView extends LinearLayout implements
 	@Override
 	protected void onFinishInflate() {
 		super.onFinishInflate();
-		valueTxt = (TextView) findViewById(R.id.tv_value);
-		titleTxt = (TextView) findViewById(R.id.tv_title);
-		tv_q = (TextView) findViewById(R.id.tv_q);// Q值
+		valueTxt = (MultiLangTextView) findViewById(R.id.tv_value);
+		titleTxt = (MultiLangTextView) findViewById(R.id.tv_title);
+		tv_q = (MultiLangTextView) findViewById(R.id.tv_q);// Q值
 		scaleBar = (VerticalSeekBar) findViewById(R.id.seekbar);
 		scaleBar.setMax(progressMax);
 		scaleBar.setOnSeekBarChangeListener(this);

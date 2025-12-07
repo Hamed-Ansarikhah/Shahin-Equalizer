@@ -10,8 +10,8 @@ import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -33,7 +33,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 
 
-public class NormalActivity extends BaseActivity implements View.OnClickListener ,SeekBar.OnSeekBarChangeListener  {
+public class NormalActivity extends BaseActivity implements View.OnClickListener ,SeekBar.OnSeekBarChangeListener,NormalEQFragment.OnUserEqChangeListener  {
 	public static WeakReference<NormalActivity> instance = null ;
 	private static final String TAG = "NormalActivity";
 
@@ -43,11 +43,16 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 	FrameLayout frameLayout;
 	RelativeLayout relativeMode , relativeReset;
 	LinearLayout relativeVolume ;
-	private int mEqMode;
+	public int mEqMode = 0;
+	public boolean userMode = false;
+	
+	public int getModePos() {
+		return modePos;
+	}
 	private ArrayList<Fragment> fragments = new ArrayList<>();
 	private NormalEQFragment normalEQFragment;
 	private NormalZoneFragment normalZoneFragment;
-	private RadioGroup rbEqMode;
+//	private RadioGroup rbEqMode;
 	private FragmentManager fm;
 	LinearLayout linearBalance, linearFader, linearVolume;
 	ImageView imgNext, imgPrev , imgMinusMaster ,imgPlusMaster,imgMinusBTTKVolume,imgPlusBTTKVolume,imgMinusBTRingtone,imgPlusBTRingtone,imgMinusReverse,
@@ -55,9 +60,9 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 	TextView txtMode ,txtValueMaster,txtValueBTTK,txtValueBTRingtone,txtValueReverse,txtValueNavigation , txtFader , txtBalance , txtVolume ;
 	public SeekBar seekMaster ,seekBTTK ,seekBTRingtone,seekReverse,seekNavigation;
 
-	String[] listMode;
-	int position , masterPos , bttkPos , btRingtonePos , reversePos , navigationPos ;
-	String modeName ;
+	String[] listMode = {};
+	int  masterPos , bttkPos , btRingtonePos , reversePos , navigationPos ;
+	int modePos ;
 	Switch switchLoud ;
 	boolean switchState ;
 
@@ -69,15 +74,16 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		public void handleMessage(android.os.Message msg) {
 			switch (msg.what) {
 				case 0x0101:
-					byte[] obj = (byte[]) msg.obj;
-					mEqMode = obj[0] - 1;
+//					byte[] obj = (byte[]) msg.obj;
+//					mEqMode = obj[0] - 1;
+//					Log.i("Handler","mEqMode  :"+mEqMode);
 					break;
 				default:
 					break;
 			}
 		}
 
-		;
+
 	};
 	private Fragment mCurrentFragment;
 
@@ -87,12 +93,16 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		setContentView(R.layout.activity_normal);
 		instance = new WeakReference<>(this) ;
 //		getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
-		sharedpreferences = getApplicationContext().getSharedPreferences("MyPREFERENCES", getApplicationContext().MODE_PRIVATE);
+		sharedpreferences = getApplicationContext().getSharedPreferences("MyPREFERENCES", MODE_PRIVATE);
 		editor = sharedpreferences.edit();
+		listMode = new String[]{getResources().getString(R.string.user), getResources().getString(R.string.jazz), getResources().getString(R.string.pop), getResources().getString(R.string.classical),
+				getResources().getString(R.string.rock), getResources().getString(R.string.news), getResources().getString(R.string.urban), getResources().getString(R.string.techno)};
+
+
 		fm = getFragmentManager();
 		initView();
-		listMode = new String[]{"Normal", "Jazz", "Pop", "Classical", "Rock", "News", "Urban", "Techno"};
-		initValue();
+
+//		initValue();
 		if (mTWUtil != null) {
 			mTWUtil.addHandler(TAG, mHandler);
 			mTWUtil.write(0x0101, 0xff);
@@ -116,6 +126,9 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		boolean isFirstRun = sharedpreferences.getBoolean("isFirstRun", true);
 		
 		switchState = sharedpreferences.getBoolean("switchState", true);
+
+
+		Log.i("Equalizer","initValue - masterPos : "+masterPos);
 		
 		// If it's the first run, explicitly initialize hardware state before setting UI
 		if (isFirstRun) {
@@ -142,6 +155,8 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		switchLoud.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
 			@Override
 			public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+
+
 				if (isChecked){
 					mTWUtil.write(0x0101, 0x05, 3);
 					editor.putBoolean("switchState" , true).apply();
@@ -152,6 +167,8 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				}
 			}
 		});
+
+		Log.i("Equalizer","initValue - seekMaster.setProgress : "+masterPos);
 		seekMaster.setProgress(masterPos);
 		seekBTTK.setProgress(bttkPos);
 		seekBTRingtone.setProgress(btRingtonePos);
@@ -161,27 +178,51 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		txtValueMaster.setText(masterPos + "");
 		txtValueBTTK.setText(bttkPos + "");
 		txtValueBTRingtone.setText(btRingtonePos + "");
-		txtValueReverse.setText(reversePos + "");
-		txtValueNavigation.setText(navigationPos + "");
+		txtValueReverse.setText(reversePos + "%");
+		txtValueNavigation.setText(navigationPos + "%");
+
+
+		//==========================equalizer========================
+		((RadioGroup) findViewById(R.id.rg_setting_item))
+				.setOnCheckedChangeListener(eqZoneListener);
+		rbEQ.setChecked(true);
+//		rbEqMode = (RadioGroup) findViewById(R.id.mode_group);
+//		rbEqMode.setOnCheckedChangeListener(eqModeListener);
+		modePos = sharedpreferences.getInt("modePos" , 0) ;
+		userMode = sharedpreferences.getBoolean("userMode",false);
+
+		txtMode.setText(listMode[modePos]);
+
 	}
 
 	@Override
 	protected void onResume() {
 		super.onResume();
+
+
 		mHandler.postDelayed(new Runnable() {
 
 			@Override
 			public void run() {
-				if (rbEqMode != null) {
-					if (mEqMode >= 0 && mEqMode < rbEqMode.getChildCount()) {
-						((RadioButton) rbEqMode.getChildAt(mEqMode))
-								.setChecked(true);
-					}
+//				if (rbEqMode != null) {
+//					if (mEqMode >= 0 && mEqMode < rbEqMode.getChildCount()) {
+//						((RadioButton) rbEqMode.getChildAt(mEqMode))
+//								.setChecked(true);
+//					}
+//				}
+
+				if(userMode){
+					txtMode.setText(listMode[0]);
+				}else{
+					changeEqMode(modePos);
 				}
 			}
 		}, 500);
 
+		//get volume
 		mTWUtil.write(0x8201,1 ,0x80);
+
+		initValue();
 	}
 
 	@Override
@@ -244,25 +285,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		relativeReset.setOnClickListener(this);
 		switchLoud.setOnClickListener(this);
 
-
-
 		rbZone = findViewById(R.id.rb_zone);
-
-		((RadioGroup) findViewById(R.id.rg_setting_item))
-				.setOnCheckedChangeListener(eqZoneListener);
-		rbEQ.setChecked(true);
-		rbEqMode = (RadioGroup) findViewById(R.id.mode_group);
-		rbEqMode.setOnCheckedChangeListener(eqModeListener);
-		modeName = sharedpreferences.getString("modeName" , "") ;
-		if (modeName.isEmpty()){
-			txtMode.setText("Normal");
-		}
-		else {
-
-			txtMode.setText(modeName);
-
-		}
-
 
 		seekMaster.setOnSeekBarChangeListener(this);
 		seekBTTK.setOnSeekBarChangeListener(this);
@@ -300,44 +323,44 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		}
 	};
 
-	private RadioGroup.OnCheckedChangeListener eqModeListener = new RadioGroup.OnCheckedChangeListener() {
-
-		@Override
-		public void onCheckedChanged(RadioGroup group, int checkedId) {
+//	private RadioGroup.OnCheckedChangeListener eqModeListener = new RadioGroup.OnCheckedChangeListener() {
+//
+//		@Override
+//		public void onCheckedChanged(RadioGroup group, int checkedId) {
 //			Log.d("HYH","eqModeListener: isPressed= "+findViewById(checkedId).isPressed() + " ,isFocused= "+findViewById(checkedId).isFocused());
-			if (!(findViewById(checkedId).isPressed() || findViewById(checkedId).isFocused())) {
-				return;
-			}
-			switch (checkedId) {
-				case R.id.mode1:
-					setEQMode(1);
-					break;
-				case R.id.mode2:
-					setEQMode(2);
-					break;
-				case R.id.mode3:
-					setEQMode(3);
-					break;
-				case R.id.mode4:
-					setEQMode(4);
-					break;
-				case R.id.mode5:
-					setEQMode(5);
-					break;
-				case R.id.mode6:
-					setEQMode(6);
-					break;
-				case R.id.mode7:
-					setEQMode(7);
-					break;
-				case R.id.mode8:
-					setEQMode(8);
-					break;
-				default:
-					break;
-			}
-		}
-	};
+//			if (!(findViewById(checkedId).isPressed() || findViewById(checkedId).isFocused())) {
+//				return;
+//			}
+//			switch (checkedId) {
+//				case R.id.mode1:
+//					setEQMode(1);
+//					break;
+//				case R.id.mode2:
+//					setEQMode(2);
+//					break;
+//				case R.id.mode3:
+//					setEQMode(3);
+//					break;
+//				case R.id.mode4:
+//					setEQMode(4);
+//					break;
+//				case R.id.mode5:
+//					setEQMode(5);
+//					break;
+//				case R.id.mode6:
+//					setEQMode(6);
+//					break;
+//				case R.id.mode7:
+//					setEQMode(7);
+//					break;
+//				case R.id.mode8:
+//					setEQMode(8);
+//					break;
+//				default:
+//					break;
+//			}
+//		}
+//	};
 
 
 	/**
@@ -443,6 +466,7 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				break;
 
 			case R.id.linearVolume:
+
 				linearBalance.setSelected(false);
 				linearFader.setSelected(false);
 				linearVolume.setSelected(true);
@@ -456,93 +480,24 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				break;
 
 			case R.id.imgNext:
-				if (position >=7){
-					position = 0 ;
+				if (modePos >=7){
+					modePos = 0 ;
 				}
 				else {
-					position++ ;
+					modePos++ ;
 				}
-				editor.putInt("listModePosition" , position).apply();
-				txtMode.setText(listMode[position]);
-				editor.putString("modeName" , listMode[position]).apply();
-				switch (listMode[position]){
-					case "Normal":
-						setEQMode(1);
-						break;
-
-					case "Jazz":
-						setEQMode(2);
-						break;
-
-					case "Pop":
-						setEQMode(3);
-						break;
-					case "Classical":
-						setEQMode(4);
-						break;
-
-					case "Rock":
-						setEQMode(5);
-						break;
-
-					case "News":
-						setEQMode(6);
-						break;
-					case "Urban":
-						setEQMode(7);
-						break;
-
-					case "Techno":
-						setEQMode(8);
-						break;
-
-				}
+				changeEqMode(modePos);
 				break;
 
 			case R.id.imgPrev:
-				if (position <=0){
-					position = 7 ;
+				if (modePos <=0){
+					modePos = 7 ;
 				}
 				else {
-					position-- ;
+					modePos-- ;
 				}
 
-				editor.putInt("listModePosition" , position).apply();
-				txtMode.setText(listMode[position]);
-				editor.putString("modeName" , listMode[position]).apply();
-				switch (listMode[position]){
-					case "Normal":
-						setEQMode(1);
-						break;
-
-					case "Jazz":
-						setEQMode(2);
-						break;
-
-					case "Pop":
-						setEQMode(3);
-						break;
-
-					case "Classical":
-						setEQMode(4);
-						break;
-
-					case "Rock":
-						setEQMode(5);
-						break;
-
-					case "News":
-						setEQMode(6);
-						break;
-					case "Urban":
-						setEQMode(7);
-						break;
-
-					case "Techno":
-						setEQMode(8);
-						break;
-
-				}
+				changeEqMode(modePos);
 				break;
 
 
@@ -550,88 +505,84 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 
 
 			case R.id.imgMinusMaster:
-				masterPos -- ;
-				seekMaster.setProgress(masterPos);
-				editor.putInt("masterPos" , masterPos).apply();
-				mTWUtil.write(0x0203, 0x01, masterPos);
+				if(masterPos>0){
+					masterPos -- ;
+					seekMaster.setProgress(masterPos);
+					editor.putInt("masterPos" , masterPos).apply();
+					mTWUtil.write(0x0203, 0x01, masterPos);
+					sendHideVolumePanelBroadcast(this);
+				}
+
 				break;
 			case R.id.imgPlusMaster:
-				masterPos ++ ;
-				seekMaster.setProgress(masterPos);
-				editor.putInt("masterPos" , masterPos).apply();
-				mTWUtil.write(0x0203, 0x01, masterPos);
+				if(masterPos<40){
+					masterPos ++ ;
+					seekMaster.setProgress(masterPos);
+					editor.putInt("masterPos" , masterPos).apply();
+					mTWUtil.write(0x0203, 0x01, masterPos);
+					sendHideVolumePanelBroadcast(this);
+				}
+
 				break;
-
-
-
-
-
 			case R.id.imgMinusBTTKVolume:
-				bttkPos -- ;
-				seekBTTK.setProgress(bttkPos);
-				editor.putInt("bttkPos" , bttkPos).apply();
+				if(bttkPos>0) {
+					bttkPos--;
+					seekBTTK.setProgress(bttkPos);
+					editor.putInt("bttkPos", bttkPos).apply();
+				}
 				break;
 			case R.id.imgPlusBTTKVolume:
-				bttkPos ++ ;
-				seekBTTK.setProgress(bttkPos);
-				editor.putInt("bttkPos" , bttkPos).apply();
+				if(bttkPos<40) {
+					bttkPos++;
+					seekBTTK.setProgress(bttkPos);
+					editor.putInt("bttkPos", bttkPos).apply();
+				}
 
 				break;
-
-
-
-
-
-
-
-
 
 			case R.id.imgMinusBTRingtone:
-				btRingtonePos -- ;
-				seekBTRingtone.setProgress(btRingtonePos);
-				editor.putInt("btRingtonePos" , btRingtonePos).apply();
+				if(btRingtonePos>0) {
+					btRingtonePos--;
+					seekBTRingtone.setProgress(btRingtonePos);
+					editor.putInt("btRingtonePos", btRingtonePos).apply();
+				}
 				break;
 			case R.id.imgPlusBTRingtone:
+				if(btRingtonePos<40) {
 				btRingtonePos ++ ;
 				seekBTRingtone.setProgress(btRingtonePos);
 				editor.putInt("btRingtonePos" , btRingtonePos).apply();
+				}
 				break;
-
-
-
-
-
-
-
-
-
 
 			case R.id.imgMinusReverse:
-				reversePos -- ;
-				seekReverse.setProgress(reversePos);
-				editor.putInt("reversePos" , reversePos).apply();
+				if(reversePos>0) {
+					reversePos--;
+					seekReverse.setProgress(reversePos);
+					editor.putInt("reversePos", reversePos).apply();
+				}
 				break;
 			case R.id.imgPlusReverse:
-				reversePos ++ ;
-				seekReverse.setProgress(reversePos);
-				editor.putInt("reversePos" , reversePos).apply();
+				if(reversePos<100) {
+					reversePos++;
+					seekReverse.setProgress(reversePos);
+					editor.putInt("reversePos", reversePos).apply();
+				}
 
 				break;
-
-
-
-
-
-
 			case R.id.imgMinusNavigation:
-				navigationPos -- ;
-				seekNavigation.setProgress(navigationPos);
-				editor.putInt("navigationPos" , navigationPos).apply();
+				if(navigationPos>0) {
+					navigationPos--;
+					seekNavigation.setProgress(navigationPos);
+					editor.putInt("navigationPos", navigationPos).apply();
+				}
 				break;
 			case R.id.imgPlusNavigation:
-				navigationPos ++ ;
-				seekNavigation.setProgress(navigationPos);
-				editor.putInt("navigationPos" , navigationPos).apply();
+				if(navigationPos<100) {
+					navigationPos++;
+					seekNavigation.setProgress(navigationPos);
+					editor.putInt("navigationPos", navigationPos).apply();
+				}
 				break;
 
 
@@ -643,14 +594,14 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				seekNavigation.setProgress(100);
 
 				mTWUtil.write(0x0203, 0x01, 15);
-
+				sendHideVolumePanelBroadcast(this);
 
 
 				txtValueMaster.setText(15 + "");
 				txtValueBTTK.setText(15 + "");
 				txtValueBTRingtone.setText(15 + "");
-				txtValueReverse.setText(100 + "");
-				txtValueNavigation.setText(100 + "");
+				txtValueReverse.setText(100 + "%");
+				txtValueNavigation.setText(100 + "%");
 
 				editor.putInt("masterPos" , 15).apply();
 				editor.putInt("bttkPos" , 15).apply();
@@ -661,6 +612,89 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				break;
 
 
+		}
+	}
+
+	public void changeEqMode(int pos) {
+		Log.i("changeEqMode","changeEqMode pos :"+pos);
+		editor.putInt("listModePosition" , pos).apply();
+		txtMode.setText(listMode[pos]);
+		editor.putInt("modePos" , pos).apply();
+		
+		if (pos == 0) {
+			// User mode - load saved custom values
+			userMode = true;
+			loadUserModeValues();
+		} else {
+			userMode = false;
+		}
+
+		switch (pos){
+			case 0 : //"USER":
+				setEQMode(0);
+				break;
+
+			case 1 : //"Jazz":
+				setEQMode(2);
+				break;
+
+			case 2 : //"Pop":
+				setEQMode(3);
+				break;
+			case 3 : //"Classical":
+				setEQMode(4);
+				break;
+
+			case 4 : //"Rock":
+				setEQMode(5);
+				break;
+
+			case 5 : //"News":
+				setEQMode(6);
+				break;
+			case 6 ://"Urban":
+				setEQMode(7);
+				break;
+
+			case 7 ://"Techno":
+				setEQMode(8);
+				break;
+
+		}
+
+		editor.putBoolean("userMode" , userMode).apply();
+	}
+	
+	private void loadUserModeValues() {
+		// Load saved custom values from SharedPreferences
+		String customValuesStr = sharedpreferences.getString("customValues", null);
+		if (customValuesStr != null && !customValuesStr.isEmpty()) {
+			String[] valuesStr = customValuesStr.split(",");
+			int[] customValues = new int[valuesStr.length];
+			for (int i = 0; i < valuesStr.length; i++) {
+				try {
+					customValues[i] = Integer.parseInt(valuesStr[i]);
+				} catch (NumberFormatException e) {
+					Log.e("NormalActivity", "Error parsing custom value: " + valuesStr[i]);
+					customValues[i] = 7; // default value
+				}
+			}
+			// Also save to NormalEQValues for the presenter (must be done before setEQMode)
+			com.hooshafzar.shahineq.Utils.SharedPreferencesUtils.setIntArrPref(
+				this, 
+				com.hooshafzar.shahineq.Utils.Constant.NormalEQValues, 
+				customValues
+			);
+			// Also save the mode to 0 in the model's preferences so onHandleMessage knows we're in user mode
+			if (normalEQFragment != null && normalEQFragment.getPresenter() != null) {
+				normalEQFragment.getPresenter().getModel().saveEQMode(0);
+				// Also update the model's modeValues with the custom values
+				normalEQFragment.getPresenter().getModel().modeValues = java.util.Arrays.copyOf(customValues, customValues.length);
+			}
+			// Apply the loaded values to the fragment
+			if (normalEQFragment != null) {
+				normalEQFragment.setEQModeToUser(customValues);
+			}
 		}
 	}
 
@@ -675,8 +709,10 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				if(fromUser){
 //                    mTWUtil.write(0x8201,progress ,0x75);
 					mTWUtil.write(0x0203, 0x01, progress);
+					sendHideVolumePanelBroadcast(this);
 				}
 
+				editor.putInt("masterPos" , masterPos).apply();
 
 				break;
 			case R.id.seekBTTK:
@@ -688,15 +724,17 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 				txtValueBTRingtone.setText(progress+ "");
 				break;
 			case R.id.seekReverse:
-				txtValueReverse.setText(progress+ "");
+				txtValueReverse.setText(progress+ "%");
 				reversePos = progress ;
 				break;
 			case R.id.seekNavigation :
-				txtValueNavigation.setText(progress+ "");
+				txtValueNavigation.setText(progress+ "%");
 				navigationPos = progress ;
 				break;
 		}
 	}
+
+
 
 	@Override
 	public void onStartTrackingTouch(SeekBar seekBar) {
@@ -765,5 +803,69 @@ public class NormalActivity extends BaseActivity implements View.OnClickListener
 		ctx.sendBroadcast(intent);
 
 	}
+
+	public void sendHideVolumePanelBroadcast(Context ctx){
+		final Intent intent=new Intent();
+		intent.setAction("com.tw.service");
+		intent.putExtra("HIDE",true);
+		intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+		intent.setComponent(
+				new ComponentName("com.tw.service","com.tw.service.receivers.VolumeSettingsReceiver"));
+		ctx.sendBroadcast(intent);
+
+	}
+
+	@Override
+	public void onUserEqChange(int[] obj) {
+		//jump to user mode when user changes seekbar in non-user mode
+
+		if(!userMode || modePos != 0) {
+			userMode = true ;
+			modePos = 0 ;
+			txtMode.setText(listMode[0]);
+			editor.putBoolean("userMode", true).apply();
+			editor.putInt("modePos", 0).apply();
+			Log.i("Equalizer","jump to user - current mode : "+mEqMode);
+			
+			// Switch to user mode in hardware
+			setEQMode(0);
+		}
+
+		if (obj != null && obj.length > 0) {
+			// 1. Convert the integer array to a comma-separated String using StringBuilder
+			StringBuilder sb = new StringBuilder();
+			for (int i = 0; i < obj.length; i++) {
+				sb.append(obj[i]);
+				if (i < obj.length - 1) {
+					sb.append(",");
+				}
+			}
+			String arrayAsString = sb.toString();
+
+			// 2. Save the String using your existing editor
+			editor.putString("customValues", arrayAsString).apply();
+			
+			// 3. Also save to NormalEQValues for the presenter
+			com.hooshafzar.shahineq.Utils.SharedPreferencesUtils.setIntArrPref(
+				this, 
+				com.hooshafzar.shahineq.Utils.Constant.NormalEQValues, 
+				obj
+			);
+		}
+
+		Log.d("NormalActivity", "Mode changed to User (0) because a slider was moved.");
+
+	}
+
+//	private void saveToNormal(int[] obj){
+//		mTWUtil.write(0x0101, 0x00, 1);//EQ模式
+//		for (int i = 0; i < 12; i++) { // 自定义模式的值
+//			mTWUtil.write(0x0101,i + 0x0b, obj[i + 0x0b]);
+//		}
+//		mTWUtil.write(0x0101, 0x05, obj[0x05]);
+//		mTWUtil.write(0x0101, 0x06, obj[0x06]);//X
+//		mTWUtil.write(0x0101, 0x07, obj[0x07]);//Y
+//	}
+
 
 }

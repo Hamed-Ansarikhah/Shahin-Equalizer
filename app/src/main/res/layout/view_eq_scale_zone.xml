@@ -1,7 +1,7 @@
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:eq="http://schemas.android.com/apk/res-auto" >
 
-    <TextView
+    <com.hooshafzar.shahineq.widget.MultiLangTextView
         android:id="@+id/tv_value"
         android:layout_width="@dimen/tw_dp_w50"
         android:layout_height="@dimen/tw_dp_h34"
@@ -28,7 +28,7 @@
         android:paddingBottom="@dimen/tw_dp_w16"
         android:thumbOffset="@dimen/tw_dp_w7" />
 
-    <TextView
+    <com.hooshafzar.shahineq.widget.MultiLangTextView
         android:id="@+id/tv_title"
         android:layout_width="@dimen/tw_dp_w80"
         android:layout_height="wrap_content"
@@ -42,7 +42,7 @@
         android:textSize="@dimen/tw_dp_h15"
         android:visibility="visible" />
 
-    <TextView
+    <com.hooshafzar.shahineq.widget.MultiLangTextView
         android:id="@+id/tv_q"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

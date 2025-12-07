@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.hooshafzar.shahineq.Utils.Constant;
 import com.hooshafzar.shahineq.Utils.SharedPreferencesUtils;
+import com.hooshafzar.shahineq.activity.NormalActivity;
 import com.hooshafzar.shahineq.modle.EqModel;
 import com.hooshafzar.shahineq.view.EQView;
 
@@ -53,13 +54,37 @@ public class NormalEQPresenter extends BasePresenter<EQView, EqModel> {
 				return;
 			}
 			getView().onEqMode(mEqMode);
-			if (getModel().getSaveEqMode() == getEqMode()) {
-				getView().onEqValueChange(getModel().modeValues);
+			
+			// Special handling for user mode (mode 0)
+			if (getEqMode() == 0) {
+				// Load saved custom values from NormalEQValues
+				int[] savedValues = SharedPreferencesUtils.getIntArrPref(mContext, Constant.NormalEQValues);
+				if (savedValues != null && savedValues.length > 0 && savedValues.length == getModel().modeValues.length) {
+					// Use saved custom values
+					getModel().modeValues = Arrays.copyOf(savedValues, savedValues.length);
+					getView().onEqValueChange(getModel().modeValues);
+					getModel().saveEQMode(0);
+				} else {
+					// Fallback to default or current modeValues
+					if (getModel().getSaveEqMode() == 0) {
+						getView().onEqValueChange(getModel().modeValues);
+					} else {
+						int[] modeArray = getModel().getModeArray(getEqMode());
+						getModel().modeValues = Arrays.copyOf(modeArray, modeArray.length);
+						getView().onEqValueChange(getModel().modeValues);
+						getModel().saveEQMode(getEqMode());
+					}
+				}
 			} else {
-				int[] modeArray = getModel().getModeArray(getEqMode());
-				getModel().modeValues= Arrays.copyOf(modeArray,modeArray.length);
-				getView().onEqValueChange(getModel().modeValues);
-				getModel().saveEQMode(getEqMode());
+				// For non-user modes, use existing logic
+				if (getModel().getSaveEqMode() == getEqMode()) {
+					getView().onEqValueChange(getModel().modeValues);
+				} else {
+					int[] modeArray = getModel().getModeArray(getEqMode());
+					getModel().modeValues= Arrays.copyOf(modeArray,modeArray.length);
+					getView().onEqValueChange(getModel().modeValues);
+					getModel().saveEQMode(getEqMode());
+				}
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -121,7 +146,23 @@ public class NormalEQPresenter extends BasePresenter<EQView, EqModel> {
 		if (position>=0&&position<getModel().modeValues.length){
 			getModel().modeValues[position] = progress;
 		}
+		// Save to NormalEQValues
 		SharedPreferencesUtils.setIntArrPref(mContext,Constant.NormalEQValues,getModel().modeValues);
+		
+		// If in user mode, also save to customValues in activity's SharedPreferences
+		NormalActivity activity = NormalActivity.instance != null ? NormalActivity.instance.get() : null;
+		if (activity != null && activity.userMode && activity.getModePos() == 0) {
+			// Convert to string and save to activity's SharedPreferences
+			StringBuilder sb = new StringBuilder();
+			for (int i = 0; i < getModel().modeValues.length; i++) {
+				sb.append(getModel().modeValues[i]);
+				if (i < getModel().modeValues.length - 1) {
+					sb.append(",");
+				}
+			}
+			android.content.SharedPreferences prefs = activity.getApplicationContext().getSharedPreferences("MyPREFERENCES", android.content.Context.MODE_PRIVATE);
+			prefs.edit().putString("customValues", sb.toString()).apply();
+		}
 	}
 
 	/**

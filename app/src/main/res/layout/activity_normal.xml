@@ -21,10 +21,11 @@
 
 
     <LinearLayout
-        android:layout_width="150dp"
+        android:layout_width="165dp"
         android:layout_height="match_parent"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_left"
+        android:gravity="center_horizontal"
         android:id="@+id/lineRight"
         android:layout_alignParentLeft="true"
         android:orientation="vertical">
@@ -34,7 +35,9 @@
             android:layout_width="match_parent"
             android:layout_height="125dp"
             android:gravity="center"
+            android:layout_gravity="center_horizontal"
             android:id="@+id/linearBalance"
+            android:layout_marginRight="5dp"
             android:orientation="vertical">
             <ImageView
                 android:layout_width="40dp"
@@ -51,6 +54,7 @@
                 android:text="@string/balance"
                 android:id="@+id/txtBalance"
                 android:textColor="@color/lightBlue"
+                android:layout_marginBottom="3dp"
                 android:textSize="22sp"/>
 
             <View
@@ -67,6 +71,9 @@
             android:layout_height="125dp"
             android:orientation="vertical"
             android:id="@+id/linearFader"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginRight="5dp"
+
             android:gravity="center"
             android:layout_marginTop="10dp">
             <ImageView
@@ -85,6 +92,7 @@
                 android:text="@string/fader"
                 android:id="@+id/txtFader"
                 android:textColor="@color/white"
+                android:layout_marginBottom="3dp"
                 android:textSize="22sp"/>
 
             <View
@@ -101,6 +109,9 @@
             android:layout_height="125dp"
             android:orientation="vertical"
             android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginRight="5dp"
+
             android:id="@+id/linearVolume"
             android:layout_marginTop="10dp">
             <ImageView
@@ -118,6 +129,7 @@
                 android:text="@string/volume"
                 android:id="@+id/txtVolume"
                 android:textColor="@color/white"
+                android:layout_marginBottom="3dp"
                 android:textSize="22sp"/>
             <View
                 android:layout_width="match_parent"
@@ -171,7 +183,7 @@
                     android:layout_alignParentLeft="true"
                     android:text="@string/master_volume"
                     android:textColor="@color/white"/>
-                <TextView
+                <com.hooshafzar.shahineq.widget.MultiLangTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -236,7 +248,7 @@
                     android:layout_alignParentLeft="true"
                     android:text="@string/bluetooth_talking_volume"
                     android:textColor="@color/white"/>
-                <TextView
+                <com.hooshafzar.shahineq.widget.MultiLangTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -250,7 +262,7 @@
                     android:layout_width= "32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/minus"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="10dp"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
                     android:tint="@color/white"
@@ -264,7 +276,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="10dp"
                     android:id="@+id/imgPlusBTTKVolume"
                     tools:ignore="UseAppTint" />
 
@@ -303,7 +315,7 @@
                     android:layout_alignParentLeft="true"
                     android:text="@string/bluetooth_ringtone"
                     android:textColor="@color/white"/>
-                <TextView
+                <com.hooshafzar.shahineq.widget.MultiLangTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -320,7 +332,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentLeft="true"
                     android:tint="@color/white"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="10dp"
                     android:id="@+id/imgMinusBTRingtone"
                     tools:ignore="UseAppTint" />
 
@@ -331,7 +343,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="10dp"
                     android:id="@+id/imgPlusBTRingtone"
                     tools:ignore="UseAppTint" />
 
@@ -379,7 +391,7 @@
                     android:layout_alignParentLeft="true"
                     android:text="@string/reverse_media_volume"
                     android:textColor="@color/white"/>
-                <TextView
+                <com.hooshafzar.shahineq.widget.MultiLangTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -408,6 +420,7 @@
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
                     android:layout_marginBottom="5dp"
+                    android:layout_marginRight="10dp"
                     android:id="@+id/imgPlusReverse"
                     tools:ignore="UseAppTint" />
 
@@ -445,7 +458,7 @@
                     android:layout_alignParentLeft="true"
                     android:text="@string/navigation_volume"
                     android:textColor="@color/white"/>
-                <TextView
+                <com.hooshafzar.shahineq.widget.MultiLangTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -473,6 +486,8 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentRight="true"
                     android:tint="@color/white"
+                    android:layout_marginRight="10dp"
+
                     android:layout_marginBottom="5dp"
                     android:id="@+id/imgPlusNavigation"
                     tools:ignore="UseAppTint" />
@@ -586,7 +601,7 @@
         >
 
         <Switch
-            android:layout_width="150dp"
+            android:layout_width="110dp"
             android:layout_height="70dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
@@ -621,6 +636,7 @@
             android:textColor="@color/white"
             android:layout_toLeftOf="@id/switchLoud"
             android:layout_centerVertical="true"
+            android:paddingBottom="5dp"
             android:textSize="22sp"/>
 
 
